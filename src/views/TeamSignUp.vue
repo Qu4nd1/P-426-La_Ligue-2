@@ -7,6 +7,7 @@ import {
   retirerEquipe,
 } from "../services/equipe.js";
 import {
+  getTeams,
   playerLimits,
   teamStatus,
   teamStatusLabels,
@@ -37,6 +38,7 @@ let prochainId = 0;
 const limites = computed(() => playerLimits(tournoi.value));
 const peutAjouter = computed(() => joueurs.value.length < limites.value.max);
 const peutRetirer = computed(() => joueurs.value.length > limites.value.min);
+
 const tournoiComplet = computed(
   () => tournoi.value && isTournamentFull(tournoi.value, acceptedCount.value),
 );
@@ -55,22 +57,37 @@ function ajouterJoueur() {
 }
 
 function retirerJoueur(id) {
-  if (peutRetirer.value)
+  if (peutRetirer.value) {
     joueurs.value = joueurs.value.filter((joueur) => joueur.id !== id);
+  }
+}
+
+async function teamNameExists(name) {
+  const { data: teams } = await getTeams();
+
+  return teams.some(
+    (team) => team.name.trim().toLowerCase() === name.trim().toLowerCase(),
+  );
 }
 
 async function loadTournament() {
   loading.value = true;
   loadError.value = "";
+
   try {
     const { data } = await getTournoi(tournamentId);
     tournoi.value = data;
+
     const registration = await getRegistration(tournamentId);
     equipeInscrite.value = registration.team;
     acceptedCount.value = registration.acceptedCount;
-    if (isTournamentFull(data, registration.acceptedCount))
+
+    if (isTournamentFull(data, registration.acceptedCount)) {
       await creerMatchs(data);
+    }
+
     matchs.value = (await getMatchs(tournamentId)).data;
+
     resetForm();
   } catch (cause) {
     loadError.value =
@@ -84,15 +101,18 @@ async function loadTournament() {
 
 async function handleSubmit() {
   if (action.value || equipeInscrite.value) return;
+
   erreur.value = "";
   succes.value = "";
 
   const name = nomEquipe.value.trim();
   const members = joueurs.value.map((joueur) => joueur.pseudo.trim());
+
   if (!name || members.some((pseudo) => !pseudo)) {
     erreur.value = "Renseignez le nom de l’équipe et tous les pseudos.";
     return;
   }
+
   if (
     new Set(members.map((pseudo) => pseudo.toLowerCase())).size !==
     members.length
@@ -102,12 +122,19 @@ async function handleSubmit() {
   }
 
   action.value = "inscription";
+
   try {
+    if (await teamNameExists(name)) {
+      erreur.value = "Ce nom d'équipe est déjà utilisé.";
+      return;
+    }
+
     equipeInscrite.value = await inscrireEquipe(tournamentId, {
       name,
       captain: members[0],
       members,
     });
+
     succes.value = "Inscription enregistrée.";
   } catch (cause) {
     erreur.value = cause.isAxiosError
@@ -120,17 +147,22 @@ async function handleSubmit() {
 
 async function handleRetrait() {
   if (action.value || !equipeInscrite.value) return;
+
   action.value = "retrait";
   erreur.value = "";
   succes.value = "";
+
   try {
     const registration = await retirerEquipe(
       tournamentId,
       equipeInscrite.value.id,
     );
+
     acceptedCount.value = registration.acceptedCount;
     equipeInscrite.value = registration.team;
+
     resetForm();
+
     succes.value = "Équipe retirée du tournoi.";
   } catch {
     erreur.value = "Impossible de retirer l’équipe. Réessayez dans un instant.";
@@ -145,13 +177,17 @@ onMounted(loadTournament);
 <template>
   <section class="league-form">
     <h1>Inscrire mon équipe</h1>
+
     <p v-if="loading" class="info" role="status">Chargement du tournoi…</p>
+
     <template v-else-if="loadError">
       <p class="error" role="alert">{{ loadError }}</p>
+
       <button class="secondary" type="button" @click="loadTournament">
         Réessayer
       </button>
     </template>
+
     <template v-else>
       <p class="info">
         <strong>{{ tournoi.name }}</strong> · {{ tournoi.game }}
@@ -160,19 +196,23 @@ onMounted(loadTournament);
         <br />
         Équipes acceptées · {{ acceptedCount }} / {{ tournoi.nbTeam }}
       </p>
+
       <template v-if="matchs.length">
         <h2>Matchs</h2>
+
         <ul>
           <li v-for="match in matchs" :key="match.id">
             {{ match.teams[0] }} vs {{ match.teams[1] }}
           </li>
         </ul>
       </template>
+
       <template v-if="equipeInscrite">
         <p>
           <strong>{{ equipeInscrite.name }}</strong> ·
           {{ teamStatusLabels[teamStatus(equipeInscrite)] }}
         </p>
+
         <button
           type="button"
           class="secondary"
@@ -182,13 +222,17 @@ onMounted(loadTournament);
           {{ action === "retrait" ? "Retrait…" : "Retirer mon équipe" }}
         </button>
       </template>
+
       <p v-else-if="!isRegistrationOpen(tournoi)" class="info">
         Les inscriptions sont closes.
       </p>
+
       <p v-else-if="tournoiComplet" class="info">Le tournoi est complet.</p>
+
       <form v-else @submit.prevent="handleSubmit">
         <label>
           Nom de l’équipe
+
           <input
             v-model.trim="nomEquipe"
             type="text"
@@ -197,6 +241,7 @@ onMounted(loadTournament);
             :disabled="!!action"
           />
         </label>
+
         <fieldset :disabled="!!action">
           <legend>
             {{
@@ -205,6 +250,7 @@ onMounted(loadTournament);
                 : `${joueurs.length}/${limites.max} joueurs · minimum ${limites.min}`
             }}
           </legend>
+
           <div
             v-for="(joueur, index) in joueurs"
             :key="joueur.id"
@@ -216,6 +262,7 @@ onMounted(loadTournament);
                   ? "Pseudo du capitaine"
                   : `Pseudo du joueur ${index + 1}`
               }}
+
               <input
                 v-model.trim="joueur.pseudo"
                 type="text"
@@ -223,6 +270,7 @@ onMounted(loadTournament);
                 required
               />
             </label>
+
             <button
               v-if="index > 0 && peutRetirer"
               type="button"
@@ -233,6 +281,7 @@ onMounted(loadTournament);
               ×
             </button>
           </div>
+
           <button
             v-if="peutAjouter"
             class="secondary"
@@ -242,13 +291,16 @@ onMounted(loadTournament);
             Ajouter un joueur
           </button>
         </fieldset>
+
         <button type="submit" :disabled="!!action">
           {{ action === "inscription" ? "Inscription…" : "Inscrire l’équipe" }}
         </button>
       </form>
     </template>
+
     <p v-if="erreur" class="error" role="alert">{{ erreur }}</p>
     <p v-if="succes" class="success" role="status">{{ succes }}</p>
+
     <RouterLink class="text-link" :to="{ name: 'home', hash: '#tournois' }">
       Retour aux tournois
     </RouterLink>

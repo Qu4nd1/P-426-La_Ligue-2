@@ -6,6 +6,7 @@ import { connectedUser } from "../stores/userStore.js";
 import homeRoutes from "./routes/home.route.js";
 import tournoiRoutes from "./routes/tournoi.routes.js";
 import NotFoundView from "../views/NotFound.vue";
+import TournamentLeaderBoard from "../views/TournamentLeaderBoard.vue";
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior(to, _from, savedPosition) {
@@ -39,6 +40,11 @@ const router = createRouter({
       meta: { adminOnly: true },
     },
     { path: "/:pathMatch(.*)*", name: "not-found", component: NotFoundView },
+    {
+      path: "/classement",
+      name: "classement",
+      component: () => TournamentLeaderBoard,
+    },
   ],
 });
 

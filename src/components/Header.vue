@@ -9,6 +9,8 @@ function logout() {
   endSession();
   if (route.meta.adminOnly) router.replace({ name: "home" });
 }
+
+const tournamentId = route.params.tournamentId;
 </script>
 
 <template>
@@ -22,21 +24,24 @@ function logout() {
     </RouterLink>
 
     <nav aria-label="Navigation principale">
-      <RouterLink :to="{ name: 'home', hash: '#tournois' }"
-        >Tournois</RouterLink
-      >
-      <RouterLink :to="{ name: 'home', hash: '#fonctionnement' }"
-        >Fonctionnement</RouterLink
-      >
-      <RouterLink :to="{ name: 'home', hash: '#classement' }"
-        >Classement</RouterLink
-      >
+      <RouterLink :to="{ name: 'home', hash: '#tournois' }">
+        Tournois
+      </RouterLink>
+
+      <RouterLink :to="{ name: 'home', hash: '#fonctionnement' }">
+        Fonctionnement
+      </RouterLink>
+
+      <RouterLink :to="{ name: 'classement' }"> Classement </RouterLink>
+
       <template v-if="connectedUser.role === 'admin'">
-        <RouterLink :to="{ name: 'tournament-creation' }"
-          >Créer un tournoi</RouterLink
-        >
-        <RouterLink :to="{ name: 'teams' }">Inscriptions</RouterLink>
+        <RouterLink :to="{ name: 'tournament-creation' }">
+          Créer un tournoi
+        </RouterLink>
+
+        <RouterLink :to="{ name: 'teams' }"> Inscriptions </RouterLink>
       </template>
+
       <RouterLink
         v-if="!connectedUser.connected"
         :to="{ name: 'login' }"
@@ -44,6 +49,7 @@ function logout() {
       >
         Connexion
       </RouterLink>
+
       <button
         v-else
         class="login-button"

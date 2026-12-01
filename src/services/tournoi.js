@@ -178,3 +178,62 @@ export async function createNextRound(tournoi) {
     });
   }
 }
+
+export function calculerClassement(matchs) {
+  const classement = {};
+
+  for (const match of matchs) {
+    const [team1, team2] = match.teams;
+
+    for (const name of [team1, team2]) {
+      if (!classement[name]) {
+        classement[name] = {
+          name,
+          victoires: 0,
+          defaites: 0,
+          points: 0,
+          plus: 0,
+          moins: 0,
+          diff: 0,
+        };
+      }
+    }
+
+    // Ignore les matchs non terminés
+    if (!match.winner) continue;
+
+    const a = classement[team1];
+    const b = classement[team2];
+
+    a.plus += match.score1;
+    a.moins += match.score2;
+
+    b.plus += match.score2;
+    b.moins += match.score1;
+
+    if (match.winner === team1) {
+      a.victoires++;
+      a.points += 3;
+      b.defaites++;
+    } else if (match.winner === team2) {
+      b.victoires++;
+      b.points += 3;
+      a.defaites++;
+    }
+  }
+
+  return Object.values(classement)
+    .map((team) => ({
+      ...team,
+      diff: team.plus - team.moins,
+    }))
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        b.diff - a.diff ||
+        b.plus - a.plus ||
+        a.name.localeCompare(b.name),
+    );
+}
+export const deleteTournament = (id) =>
+  apiClient.delete(`/tournois/${encodeURIComponent(id)}`);
