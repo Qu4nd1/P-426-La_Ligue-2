@@ -6,6 +6,7 @@ import {
   playerLimits,
 } from "../services/teams.js";
 import {
+  deleteTournament,
   formatTournamentDate,
   getTournois,
   isRegistrationOpen,
@@ -16,13 +17,17 @@ const tournois = ref([]);
 const teams = ref([]);
 const loading = ref(true);
 const error = ref("");
+const deletingId = ref(null);
+const deleteError = ref("");
 
 const rows = computed(() =>
   tournois.value.map((tournament) => {
     const count = countAcceptedTeams(
       teams.value.filter((team) => team.tournamentId === tournament.id),
     );
+
     const { min, max } = playerLimits(tournament);
+
     return {
       ...tournament,
       count,
@@ -46,9 +51,11 @@ async function loadTournois() {
       getTournois(),
       getTeams({ status: "accepted" }),
     ]);
+
     tournois.value = events.data.sort((a, b) =>
       String(b.date).localeCompare(String(a.date)),
     );
+
     teams.value = entries.data;
   } catch {
     error.value = "Impossible de charger les tournois.";
@@ -57,70 +64,127 @@ async function loadTournois() {
   }
 }
 
+async function handleDeleteTournament(tournament) {
+  const confirmed = window.confirm(
+    `Voulez-vous vraiment supprimer le tournoi "${tournament.name}" ? Cette action est irréversible.`,
+  );
+
+  if (!confirmed || deletingId.value !== null) return;
+
+  deletingId.value = tournament.id;
+  deleteError.value = "";
+
+  try {
+    await deleteTournament(tournament.id);
+
+    tournois.value = tournois.value.filter((item) => item.id !== tournament.id);
+
+    teams.value = teams.value.filter(
+      (team) => team.tournamentId !== tournament.id,
+    );
+  } catch {
+    deleteError.value = `Impossible de supprimer le tournoi "${tournament.name}".`;
+  } finally {
+    deletingId.value = null;
+  }
+}
+
 onMounted(loadTournois);
 </script>
 
 <template>
   <h2 id="tournaments-heading">Tournois</h2>
+
   <p v-if="loading" class="message" role="status">Chargement des tournois…</p>
+
   <div v-else-if="error" class="message">
     <p role="alert">{{ error }}</p>
+
     <button type="button" class="action" @click="loadTournois">
       Réessayer
     </button>
   </div>
+
   <p v-else-if="rows.length === 0" class="message">
     Aucun tournoi pour le moment.
   </p>
-  <div
-    v-else
-    class="table-wrapper"
-    tabindex="0"
-    role="region"
-    aria-labelledby="tournaments-heading"
-  >
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Tournoi</th>
-          <th scope="col">Jeu</th>
-          <th scope="col" class="wide-column">Date</th>
-          <th scope="col" class="wide-column">Équipes</th>
-          <th scope="col" class="wide-column">Joueurs par équipe</th>
-          <th scope="col">Inscription</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="tournoi in rows" :key="tournoi.id">
-          <th scope="row">
-            {{ tournoi.name }}
-            <span class="status compact-date">{{
-              formatTournamentDate(tournoi.date)
-            }}</span>
-          </th>
-          <td class="game">{{ tournoi.game }}</td>
-          <td class="wide-column">{{ formatTournamentDate(tournoi.date) }}</td>
-          <td class="wide-column">
-            {{ tournoi.count }} / {{ tournoi.nbTeam ?? "—" }}
-          </td>
-          <td class="wide-column">{{ tournoi.size }}</td>
-          <td>
-            <RouterLink
-              class="action"
-              :to="{
-                name: tournoi.complet ? 'tournoi' : 'team-signup',
-                params: { tournamentId: tournoi.id },
-              }"
-              :aria-label="`Voir le tournoi ${tournoi.name}`"
-            >
-              Voir le tournoi
-            </RouterLink>
-            <span class="status">{{ tournoi.status }}</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+
+  <template v-else>
+    <p v-if="deleteError" class="error" role="alert">
+      {{ deleteError }}
+    </p>
+
+    <div
+      class="table-wrapper"
+      tabindex="0"
+      role="region"
+      aria-labelledby="tournaments-heading"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tournoi</th>
+            <th scope="col">Jeu</th>
+            <th scope="col" class="wide-column">Date</th>
+            <th scope="col" class="wide-column">Équipes</th>
+            <th scope="col" class="wide-column">Joueurs par équipe</th>
+            <th scope="col">Inscription</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr v-for="tournoi in rows" :key="tournoi.id">
+            <th scope="row">
+              {{ tournoi.name }}
+
+              <span class="status compact-date">
+                {{ formatTournamentDate(tournoi.date) }}
+              </span>
+            </th>
+
+            <td class="game">{{ tournoi.game }}</td>
+
+            <td class="wide-column">
+              {{ formatTournamentDate(tournoi.date) }}
+            </td>
+
+            <td class="wide-column">
+              {{ tournoi.count }} / {{ tournoi.nbTeam ?? "—" }}
+            </td>
+
+            <td class="wide-column">{{ tournoi.size }}</td>
+
+            <td>
+              <RouterLink
+                class="action"
+                :to="{
+                  name: tournoi.complet ? 'tournoi' : 'team-signup',
+                  params: { tournamentId: tournoi.id },
+                }"
+                :aria-label="`Voir le tournoi ${tournoi.name}`"
+              >
+                Voir le tournoi
+              </RouterLink>
+
+              <span class="status">{{ tournoi.status }}</span>
+            </td>
+
+            <td>
+              <button
+                type="button"
+                class="action delete-action"
+                :disabled="deletingId !== null"
+                @click="handleDeleteTournament(tournoi)"
+              >
+                {{ deletingId === tournoi.id ? "Suppression…" : "Supprimer" }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
 </template>
 
 <style scoped>
@@ -138,7 +202,7 @@ h2 {
 
 table {
   width: 100%;
-  min-width: 690px;
+  min-width: 760px;
   border-collapse: collapse;
   font-size: 14px;
 }
@@ -192,6 +256,20 @@ tbody tr:last-child > * {
   background: rgba(34, 211, 238, 0.08);
 }
 
+.delete-action {
+  border-color: #7f1d1d;
+  color: #f87171;
+}
+
+.delete-action:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.delete-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .status {
   display: block;
   margin-top: 5px;
@@ -201,6 +279,10 @@ tbody tr:last-child > * {
 
 .message {
   color: var(--muted);
+}
+
+.error {
+  color: #f87171;
 }
 
 .compact-date {
@@ -219,7 +301,7 @@ tbody tr:last-child > * {
   }
 
   thead th:last-child {
-    width: 38%;
+    width: 28%;
   }
 
   .wide-column {
