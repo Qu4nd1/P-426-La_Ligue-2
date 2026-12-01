@@ -8,7 +8,7 @@ Installez Node.js 22.12 ou une version plus récente. Extrayez le ZIP, puis ouvr
 un terminal dans le dossier qui contient `package.json`.
 
 ```bash
-npm ci
+npm i
 npm run dev
 ```
 
