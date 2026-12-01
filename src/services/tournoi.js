@@ -1,4 +1,3 @@
-
 import { apiClient, findRecords } from "./api.js";
 import { getTeams } from "./teams.js";
 
@@ -31,17 +30,13 @@ export function isTournamentDate(date) {
 
   const day = new Date(`${date}T00:00:00Z`);
 
-  return (
-    Number.isFinite(day.getTime()) &&
-    day.toISOString().startsWith(date)
-  );
+  return Number.isFinite(day.getTime()) && day.toISOString().startsWith(date);
 }
 
 export function isRegistrationOpen(tournament) {
   return (
     isTournamentDate(tournament.date) &&
-    Date.now() <=
-      new Date(`${tournament.date}T23:59:59.999`).getTime()
+    Date.now() <= new Date(`${tournament.date}T23:59:59.999`).getTime()
   );
 }
 
@@ -55,9 +50,7 @@ export function isTournamentFull(tournament, acceptedCount) {
   const capacity = Number(tournament.nbTeam);
 
   return (
-    Number.isInteger(capacity) &&
-    capacity > 0 &&
-    acceptedCount >= capacity
+    Number.isInteger(capacity) && capacity > 0 && acceptedCount >= capacity
   );
 }
 
@@ -73,9 +66,7 @@ export async function creerMatchs(tournoi) {
     status: "accepted",
   });
 
-  const noms = teams
-    .map((team) => team.name)
-    .sort(() => Math.random() - 0.5);
+  const noms = teams.map((team) => team.name).sort(() => Math.random() - 0.5);
 
   for (let i = 0; i + 1 < noms.length; i += 2) {
     await apiClient.post("/matches", {
@@ -113,6 +104,23 @@ export function decouperTours(matchs, nbEquipes) {
     .map((round) => rounds[round]);
 }
 
+export function determinerGagnant(match, score1, score2) {
+  if (
+    !Number.isInteger(score1) ||
+    !Number.isInteger(score2) ||
+    score1 < 0 ||
+    score2 < 0
+  ) {
+    throw new Error("Les scores doivent être des entiers positifs.");
+  }
+
+  if (score1 === score2) {
+    throw new Error("Un match ne peut pas se terminer par une égalité.");
+  }
+
+  return score1 > score2 ? match.teams[0] : match.teams[1];
+}
+
 // Enregistre le résultat d'un match
 export async function enregistrerScoreMatch(
   tournoi,
@@ -121,8 +129,7 @@ export async function enregistrerScoreMatch(
   score2,
   nbEquipes,
 ) {
-  const winner =
-    score1 > score2 ? match.teams[0] : match.teams[1];
+  const winner = determinerGagnant(match, score1, score2);
 
   await apiClient.patch(`/matches/${encodeURIComponent(match.id)}`, {
     score1,
@@ -144,18 +151,13 @@ export async function createNextRound(tournoi) {
 
   if (!matchs.length) return;
 
-  const currentRound = Math.max(
-    ...matchs.map((match) => match.round ?? 1),
-  );
+  const currentRound = Math.max(...matchs.map((match) => match.round ?? 1));
 
   const lastMatches = matchs.filter(
     (match) => (match.round ?? 1) === currentRound,
   );
 
-  if (
-    lastMatches.length < 2 ||
-    lastMatches.some((match) => !match.winner)
-  ) {
+  if (lastMatches.length < 2 || lastMatches.some((match) => !match.winner)) {
     return;
   }
 
@@ -171,10 +173,7 @@ export async function createNextRound(tournoi) {
       tournamentId: tournoi.id,
       game: tournoi.game,
       round: nextRound,
-      teams: [
-        lastMatches[i].winner,
-        lastMatches[i + 1].winner,
-      ],
+      teams: [lastMatches[i].winner, lastMatches[i + 1].winner],
       winner: null,
     });
   }

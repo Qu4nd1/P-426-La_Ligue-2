@@ -11,7 +11,8 @@
     "api": "json-server --host 127.0.0.1 src/db.json",
     "build": "vite build",
     "preview": "concurrently --kill-others --names web,api \"vite preview\" \"npm run api\"",
-    "format": "prettier . --write"
+    "format": "prettier . --write",
+    "test": "vitest"
   },
   "dependencies": {
     "axios": "^1.20.0",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
     "concurrently": "^10.0.5",
-    "vite": "^6.0.7"
+    "vite": "^6.0.7",
+    "vitest": "^5.1.2"
   }
 }
