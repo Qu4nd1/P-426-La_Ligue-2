@@ -26,19 +26,40 @@
       "nbPlayers": 3,
       "creationId": "788f2813f0bbece040d2fd748c0b3f50",
       "id": "wPA-hjvdxY0"
+    },
+    {
+      "name": "Winter Championship",
+      "game": "Counter-Strike",
+      "date": "2026-10-10",
+      "nbTeam": 8,
+      "nbPlayers": 5,
+      "creationId": "winter2026",
+      "id": "winter2026"
+    },
+    {
+      "name": "Valorant Masters",
+      "game": "Valorant",
+      "date": "2026-09-15",
+      "nbTeam": 8,
+      "nbPlayers": 5,
+      "creationId": "valorant2026",
+      "id": "valorant2026"
+    },
+    {
+      "name": "Rocket League Cup",
+      "game": "Rocket League",
+      "date": "2026-08-20",
+      "nbTeam": 8,
+      "nbPlayers": 3,
+      "creationId": "rocket2026",
+      "id": "rocket2026"
     }
   ],
   "teams": [
     {
       "name": "dede",
       "captain": "1",
-      "members": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5"
-      ],
+      "members": ["1", "2", "3", "4", "5"],
       "tournamentId": "BVGvR9v_A6g",
       "registrationId": "7f27a1d315c2cfeeb5126407317b7a68",
       "status": "accepted",
@@ -47,13 +68,7 @@
     {
       "name": "NOVA",
       "captain": "nova1",
-      "members": [
-        "nova1",
-        "nova2",
-        "nova3",
-        "nova4",
-        "nova5"
-      ],
+      "members": ["nova1", "nova2", "nova3", "nova4", "nova5"],
       "tournamentId": "BVGvR9v_A6g",
       "registrationId": "a1b2c3d4e5f60718293a4b5c6d7e8f01",
       "status": "accepted",
@@ -62,13 +77,7 @@
     {
       "name": "VORTEX",
       "captain": "vortex1",
-      "members": [
-        "vortex1",
-        "vortex2",
-        "vortex3",
-        "vortex4",
-        "vortex5"
-      ],
+      "members": ["vortex1", "vortex2", "vortex3", "vortex4", "vortex5"],
       "tournamentId": "BVGvR9v_A6g",
       "registrationId": "b2c3d4e5f60718293a4b5c6d7e8f0102",
       "status": "accepted",
@@ -77,13 +86,7 @@
     {
       "name": "PHOENIX",
       "captain": "phoenix1",
-      "members": [
-        "phoenix1",
-        "phoenix2",
-        "phoenix3",
-        "phoenix4",
-        "phoenix5"
-      ],
+      "members": ["phoenix1", "phoenix2", "phoenix3", "phoenix4", "phoenix5"],
       "tournamentId": "BVGvR9v_A6g",
       "registrationId": "c3d4e5f60718293a4b5c6d7e8f010203",
       "status": "accepted",
@@ -92,13 +95,7 @@
     {
       "name": "TITANS",
       "captain": "titan1",
-      "members": [
-        "titan1",
-        "titan2",
-        "titan3",
-        "titan4",
-        "titan5"
-      ],
+      "members": ["titan1", "titan2", "titan3", "titan4", "titan5"],
       "tournamentId": "BVGvR9v_A6g",
       "registrationId": "d4e5f60718293a4b5c6d7e8f01020304",
       "status": "accepted",
@@ -107,13 +104,7 @@
     {
       "name": "ECLIPSE",
       "captain": "eclipse1",
-      "members": [
-        "eclipse1",
-        "eclipse2",
-        "eclipse3",
-        "eclipse4",
-        "eclipse5"
-      ],
+      "members": ["eclipse1", "eclipse2", "eclipse3", "eclipse4", "eclipse5"],
       "tournamentId": "BVGvR9v_A6g",
       "registrationId": "e5f60718293a4b5c6d7e8f0102030405",
       "status": "accepted",
@@ -122,13 +113,7 @@
     {
       "name": "RAPTORS",
       "captain": "raptor1",
-      "members": [
-        "raptor1",
-        "raptor2",
-        "raptor3",
-        "raptor4",
-        "raptor5"
-      ],
+      "members": ["raptor1", "raptor2", "raptor3", "raptor4", "raptor5"],
       "tournamentId": "BVGvR9v_A6g",
       "registrationId": "f60718293a4b5c6d7e8f010203040506",
       "status": "accepted",
@@ -137,13 +122,7 @@
     {
       "name": "SPECTRE",
       "captain": "spectre1",
-      "members": [
-        "spectre1",
-        "spectre2",
-        "spectre3",
-        "spectre4",
-        "spectre5"
-      ],
+      "members": ["spectre1", "spectre2", "spectre3", "spectre4", "spectre5"],
       "tournamentId": "BVGvR9v_A6g",
       "registrationId": "0718293a4b5c6d7e8f01020304050607",
       "status": "accepted",
@@ -152,13 +131,7 @@
     {
       "name": "onuge",
       "captain": "rqfqf",
-      "members": [
-        "rqfqf",
-        "wvqvwev",
-        "vevewv",
-        "vevwev",
-        "vev"
-      ],
+      "members": ["rqfqf", "wvqvwev", "vevewv", "vevwev", "vev"],
       "tournamentId": "_vI_h34H9E0",
       "registrationId": "7f27a1d315c2cfeeb5126407317b7a68",
       "status": "accepted",
@@ -167,13 +140,7 @@
     {
       "name": "iuwheuiweg",
       "captain": "e",
-      "members": [
-        "e",
-        "r",
-        "t",
-        "z",
-        "u"
-      ],
+      "members": ["e", "r", "t", "z", "u"],
       "tournamentId": "nZlz7xMBS_g",
       "registrationId": "caee9fbbb7179cb1adeeafe3b3293a5e",
       "status": "accepted",
@@ -182,13 +149,7 @@
     {
       "name": "oula",
       "captain": "12",
-      "members": [
-        "12",
-        "3",
-        "143",
-        "24",
-        "532"
-      ],
+      "members": ["12", "3", "143", "24", "532"],
       "tournamentId": "wk85P2Fgu2Q",
       "registrationId": "7f27a1d315c2cfeeb5126407317b7a68",
       "status": "accepted",
@@ -197,13 +158,7 @@
     {
       "name": "Les Foudres",
       "captain": "7",
-      "members": [
-        "7",
-        "21",
-        "88",
-        "154",
-        "310"
-      ],
+      "members": ["7", "21", "88", "154", "310"],
       "tournamentId": "wk85P2Fgu2Q",
       "registrationId": "a3c91e5b0d7f4286b1e9c04d52f8a7e1",
       "status": "accepted",
@@ -212,13 +167,7 @@
     {
       "name": "Shadow Wolves",
       "captain": "45",
-      "members": [
-        "45",
-        "9",
-        "67",
-        "201",
-        "412"
-      ],
+      "members": ["45", "9", "67", "201", "412"],
       "tournamentId": "wk85P2Fgu2Q",
       "registrationId": "5d08b7a2c6e14f93a0b5d1e8c47f2a96",
       "status": "accepted",
@@ -227,13 +176,7 @@
     {
       "name": "Pixel Raiders",
       "captain": "102",
-      "members": [
-        "102",
-        "33",
-        "76",
-        "219",
-        "505"
-      ],
+      "members": ["102", "33", "76", "219", "505"],
       "tournamentId": "wk85P2Fgu2Q",
       "registrationId": "e91f4c3a7b2d58f0c6a1e9b3d7048f5a",
       "status": "accepted",
@@ -242,13 +185,7 @@
     {
       "name": "Team Nova",
       "captain": "18",
-      "members": [
-        "18",
-        "54",
-        "99",
-        "176",
-        "388"
-      ],
+      "members": ["18", "54", "99", "176", "388"],
       "tournamentId": "wk85P2Fgu2Q",
       "registrationId": "2b6e0d8f1a4c97e3b5d2f8a6c1e49d70",
       "status": "accepted",
@@ -257,13 +194,7 @@
     {
       "name": "Gigabyte",
       "captain": "260",
-      "members": [
-        "260",
-        "14",
-        "81",
-        "133",
-        "447"
-      ],
+      "members": ["260", "14", "81", "133", "447"],
       "tournamentId": "wk85P2Fgu2Q",
       "registrationId": "c47a9f2e5d1b83c0a6e4f7b9d2518e3c",
       "status": "accepted",
@@ -272,13 +203,7 @@
     {
       "name": "Les Rebelles",
       "captain": "5",
-      "members": [
-        "5",
-        "62",
-        "118",
-        "273",
-        "590"
-      ],
+      "members": ["5", "62", "118", "273", "590"],
       "tournamentId": "wk85P2Fgu2Q",
       "registrationId": "8f3d1b6a0e7c42f9d5a8b1c3e60f7a24",
       "status": "accepted",
@@ -287,13 +212,7 @@
     {
       "name": "Frag Masters",
       "captain": "37",
-      "members": [
-        "37",
-        "29",
-        "145",
-        "232",
-        "471"
-      ],
+      "members": ["37", "29", "145", "232", "471"],
       "tournamentId": "wk85P2Fgu2Q",
       "registrationId": "0a5c8e2f9b1d74a6c3e0f8b5d2917c4e",
       "status": "accepted",
@@ -302,11 +221,7 @@
     {
       "name": "oueoueoue",
       "captain": "die",
-      "members": [
-        "die",
-        "ref",
-        "gre"
-      ],
+      "members": ["die", "ref", "gre"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "7f27a1d315c2cfeeb5126407317b7a68",
       "status": "accepted",
@@ -315,11 +230,7 @@
     {
       "name": "Les Aigles",
       "captain": "vex",
-      "members": [
-        "vex",
-        "kal",
-        "mor"
-      ],
+      "members": ["vex", "kal", "mor"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "3fa91c07b24d6e589a0c1f73d85e2b46",
       "status": "accepted",
@@ -328,11 +239,7 @@
     {
       "name": "Night Owls",
       "captain": "tib",
-      "members": [
-        "tib",
-        "ron",
-        "lux"
-      ],
+      "members": ["tib", "ron", "lux"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "a17e4c920d5b8f31e6c29a7415f3d08b",
       "status": "accepted",
@@ -341,11 +248,7 @@
     {
       "name": "Cyber Lynx",
       "captain": "zed",
-      "members": [
-        "zed",
-        "pol",
-        "hik"
-      ],
+      "members": ["zed", "pol", "hik"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "5c80d2e97b13a64f08e5c9d1b2a7f634",
       "status": "accepted",
@@ -354,11 +257,7 @@
     {
       "name": "Red Falcons",
       "captain": "nao",
-      "members": [
-        "nao",
-        "sed",
-        "bax"
-      ],
+      "members": ["nao", "sed", "bax"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "e94b17a3c6d02f8541b9e7c03a58d6f2",
       "status": "accepted",
@@ -367,11 +266,7 @@
     {
       "name": "Blue Storm",
       "captain": "kim",
-      "members": [
-        "kim",
-        "ful",
-        "dro"
-      ],
+      "members": ["kim", "ful", "dro"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "08d3f6b192ae5c47d1704b8ef6c39a25",
       "status": "accepted",
@@ -380,11 +275,7 @@
     {
       "name": "Les Titans",
       "captain": "yan",
-      "members": [
-        "yan",
-        "gho",
-        "sev"
-      ],
+      "members": ["yan", "gho", "sev"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "b5e2907d4c18a3f67d9e0b52a8f4c613",
       "status": "accepted",
@@ -393,11 +284,7 @@
     {
       "name": "Iron Wolves",
       "captain": "ali",
-      "members": [
-        "ali",
-        "pen",
-        "tor"
-      ],
+      "members": ["ali", "pen", "tor"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "2e7a5c14f90b38d6c4a1e8725d06b9f3",
       "status": "accepted",
@@ -406,11 +293,7 @@
     {
       "name": "Neon Sharks",
       "captain": "mat",
-      "members": [
-        "mat",
-        "uly",
-        "cle"
-      ],
+      "members": ["mat", "uly", "cle"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "d68f13a057e4b2c9a03d9f811c7e5b46",
       "status": "accepted",
@@ -419,11 +302,7 @@
     {
       "name": "Dark Matter",
       "captain": "bob",
-      "members": [
-        "bob",
-        "ewa",
-        "fyn"
-      ],
+      "members": ["bob", "ewa", "fyn"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "71c9e4b5a2f80d365b6e1c97d03a48f2",
       "status": "accepted",
@@ -432,11 +311,7 @@
     {
       "name": "Solar Flare",
       "captain": "jas",
-      "members": [
-        "jas",
-        "nil",
-        "ora"
-      ],
+      "members": ["jas", "nil", "ora"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "9b04d7e23f61a8c5e28c5f0974b1d3a6",
       "status": "accepted",
@@ -445,11 +320,7 @@
     {
       "name": "Les Vipères",
       "captain": "lea",
-      "members": [
-        "lea",
-        "qui",
-        "rex"
-      ],
+      "members": ["lea", "qui", "rex"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "4a8e2f60c19d73b40f5a6e8d2b7c91e3",
       "status": "accepted",
@@ -458,11 +329,7 @@
     {
       "name": "Turbo Snails",
       "captain": "sam",
-      "members": [
-        "sam",
-        "vid",
-        "oli"
-      ],
+      "members": ["sam", "vid", "oli"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "f3b6a1d880e5c27496d0f3a15e8b4c27",
       "status": "accepted",
@@ -471,11 +338,7 @@
     {
       "name": "Ghost Squad",
       "captain": "eli",
-      "members": [
-        "eli",
-        "mar",
-        "tuk"
-      ],
+      "members": ["eli", "mar", "tuk"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "16d4c9a7e2b05f83d7a81e403c95b6f2",
       "status": "accepted",
@@ -484,11 +347,7 @@
     {
       "name": "Zero Gravity",
       "captain": "noa",
-      "members": [
-        "noa",
-        "zoe",
-        "ben"
-      ],
+      "members": ["noa", "zoe", "ben"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "c8f02b956a3d17e4b9e4c601f25a8d73",
       "status": "accepted",
@@ -497,11 +356,7 @@
     {
       "name": "Les Corsaires",
       "captain": "max",
-      "members": [
-        "max",
-        "ida",
-        "kay"
-      ],
+      "members": ["max", "ida", "kay"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "03e7b5d194c8f2a67a1d6e39b0f45c82",
       "status": "accepted",
@@ -510,11 +365,7 @@
     {
       "name": "Pixel Punch",
       "captain": "jul",
-      "members": [
-        "jul",
-        "ken",
-        "ped"
-      ],
+      "members": ["jul", "ken", "ped"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "a5d19e380b7c4f62e84f2a9561c3d0b7",
       "status": "accepted",
@@ -523,11 +374,7 @@
     {
       "name": "Thunder Cats",
       "captain": "lou",
-      "members": [
-        "lou",
-        "wes",
-        "abe"
-      ],
+      "members": ["lou", "wes", "abe"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "6e2c8f04d5a193b728b6e0c1f94d7a35",
       "status": "accepted",
@@ -536,11 +383,7 @@
     {
       "name": "Quantum Leap",
       "captain": "tom",
-      "members": [
-        "tom",
-        "amy",
-        "joy"
-      ],
+      "members": ["tom", "amy", "joy"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "b1f75a293e08c6d45d9a2f87c4e163b0",
       "status": "accepted",
@@ -549,11 +392,7 @@
     {
       "name": "Les Pirates",
       "captain": "val",
-      "members": [
-        "val",
-        "dax",
-        "ivo"
-      ],
+      "members": ["val", "dax", "ivo"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "28a4d6e7f1b93c05a60e8d527c5f1b94",
       "status": "accepted",
@@ -562,11 +401,7 @@
     {
       "name": "Hyper Drive",
       "captain": "gus",
-      "members": [
-        "gus",
-        "mia",
-        "rio"
-      ],
+      "members": ["gus", "mia", "rio"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "e07c3b9152d8a4f619f6b0e3d4a2c758",
       "status": "accepted",
@@ -575,11 +410,7 @@
     {
       "name": "Silent Bears",
       "captain": "fab",
-      "members": [
-        "fab",
-        "lia",
-        "jon"
-      ],
+      "members": ["fab", "lia", "jon"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "94b5e1c307a6f8d2c3d29b458e1f7a60",
       "status": "accepted",
@@ -588,11 +419,7 @@
     {
       "name": "Fire Ants",
       "captain": "cam",
-      "members": [
-        "cam",
-        "sol",
-        "pip"
-      ],
+      "members": ["cam", "sol", "pip"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "5f1a8c26b94e03d762c7d5f1a08b3e94",
       "status": "accepted",
@@ -601,11 +428,7 @@
     {
       "name": "Les Dragons",
       "captain": "ugo",
-      "members": [
-        "ugo",
-        "eva",
-        "nox"
-      ],
+      "members": ["ugo", "eva", "nox"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "d2e69a0518f4b7c3e5a01d983b7c62f4",
       "status": "accepted",
@@ -614,11 +437,7 @@
     {
       "name": "Echo Team",
       "captain": "ray",
-      "members": [
-        "ray",
-        "ana",
-        "lev"
-      ],
+      "members": ["ray", "ana", "lev"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "7c3f0e84a6d5192b40b8e7c691f2a3d5",
       "status": "accepted",
@@ -627,11 +446,7 @@
     {
       "name": "Rocket Frogs",
       "captain": "hal",
-      "members": [
-        "hal",
-        "bry",
-        "kip"
-      ],
+      "members": ["hal", "bry", "kip"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "1b9d4a76e30c8f52d7e6b1a905c4f238",
       "status": "accepted",
@@ -640,11 +455,7 @@
     {
       "name": "Cold Steel",
       "captain": "odi",
-      "members": [
-        "odi",
-        "mel",
-        "tao"
-      ],
+      "members": ["odi", "mel", "tao"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "f8a25c134d71e9b68c0b3f2ae56d9a41",
       "status": "accepted",
@@ -653,11 +464,7 @@
     {
       "name": "Les Samouraïs",
       "captain": "ian",
-      "members": [
-        "ian",
-        "ela",
-        "dom"
-      ],
+      "members": ["ian", "ela", "dom"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "36e0b9d4c2a7518f9f4d6c03b18e2a75",
       "status": "accepted",
@@ -666,11 +473,7 @@
     {
       "name": "Glitch Hunters",
       "captain": "sky",
-      "members": [
-        "sky",
-        "uri",
-        "fox"
-      ],
+      "members": ["sky", "uri", "fox"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "a9c41f870e5d3b26d1b8a7e46f20c953",
       "status": "accepted",
@@ -679,11 +482,7 @@
     {
       "name": "Orbit Crew",
       "captain": "tim",
-      "members": [
-        "tim",
-        "ona",
-        "gil"
-      ],
+      "members": ["tim", "ona", "gil"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "4e7b2d90f5c1a683b2096e1d83a5f4c7",
       "status": "accepted",
@@ -692,11 +491,7 @@
     {
       "name": "Wild Cards",
       "captain": "rob",
-      "members": [
-        "rob",
-        "iva",
-        "zak"
-      ],
+      "members": ["rob", "iva", "zak"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "c01d8a5f79e3b2465a4f9c0ed6b21873",
       "status": "accepted",
@@ -705,25 +500,242 @@
     {
       "name": "Les Invincibles",
       "captain": "art",
-      "members": [
-        "art",
-        "bea",
-        "lon"
-      ],
+      "members": ["art", "bea", "lon"],
       "tournamentId": "wPA-hjvdxY0",
       "registrationId": "82f6c3e1b0d49a57e7a15f3c14c8d6b0",
       "status": "accepted",
       "id": "Rv7kW3gXu1a"
+    },
+    {
+      "id": "wteam01",
+      "name": "Frost Wolves",
+      "captain": "frost1",
+      "members": ["frost1", "frost2", "frost3", "frost4", "frost5"],
+      "tournamentId": "winter2026",
+      "registrationId": "winterreg01",
+      "status": "accepted"
+    },
+    {
+      "id": "wteam02",
+      "name": "Ice Breakers",
+      "captain": "ice1",
+      "members": ["ice1", "ice2", "ice3", "ice4", "ice5"],
+      "tournamentId": "winter2026",
+      "registrationId": "winterreg02",
+      "status": "accepted"
+    },
+    {
+      "id": "wteam03",
+      "name": "Arctic Storm",
+      "captain": "arctic1",
+      "members": ["arctic1", "arctic2", "arctic3", "arctic4", "arctic5"],
+      "tournamentId": "winter2026",
+      "registrationId": "winterreg03",
+      "status": "accepted"
+    },
+    {
+      "id": "wteam04",
+      "name": "Blizzard",
+      "captain": "blizzard1",
+      "members": [
+        "blizzard1",
+        "blizzard2",
+        "blizzard3",
+        "blizzard4",
+        "blizzard5"
+      ],
+      "tournamentId": "winter2026",
+      "registrationId": "winterreg04",
+      "status": "accepted"
+    },
+    {
+      "id": "wteam05",
+      "name": "Polar Gaming",
+      "captain": "polar1",
+      "members": ["polar1", "polar2", "polar3", "polar4", "polar5"],
+      "tournamentId": "winter2026",
+      "registrationId": "winterreg05",
+      "status": "accepted"
+    },
+    {
+      "id": "wteam06",
+      "name": "Glacier",
+      "captain": "glacier1",
+      "members": ["glacier1", "glacier2", "glacier3", "glacier4", "glacier5"],
+      "tournamentId": "winter2026",
+      "registrationId": "winterreg06",
+      "status": "accepted"
+    },
+    {
+      "id": "wteam07",
+      "name": "Snow Hunters",
+      "captain": "snow1",
+      "members": ["snow1", "snow2", "snow3", "snow4", "snow5"],
+      "tournamentId": "winter2026",
+      "registrationId": "winterreg07",
+      "status": "accepted"
+    },
+    {
+      "id": "wteam08",
+      "name": "Frozen Titans",
+      "captain": "frozen1",
+      "members": ["frozen1", "frozen2", "frozen3", "frozen4", "frozen5"],
+      "tournamentId": "winter2026",
+      "registrationId": "winterreg08",
+      "status": "accepted"
+    },
+
+    {
+      "id": "vteam01",
+      "name": "Valor Knights",
+      "captain": "vk1",
+      "members": ["vk1", "vk2", "vk3", "vk4", "vk5"],
+      "tournamentId": "valorant2026",
+      "registrationId": "valorreg01",
+      "status": "accepted"
+    },
+    {
+      "id": "vteam02",
+      "name": "Red Phoenix",
+      "captain": "rp1",
+      "members": ["rp1", "rp2", "rp3", "rp4", "rp5"],
+      "tournamentId": "valorant2026",
+      "registrationId": "valorreg02",
+      "status": "accepted"
+    },
+    {
+      "id": "vteam03",
+      "name": "Silent Aim",
+      "captain": "sa1",
+      "members": ["sa1", "sa2", "sa3", "sa4", "sa5"],
+      "tournamentId": "valorant2026",
+      "registrationId": "valorreg03",
+      "status": "accepted"
+    },
+    {
+      "id": "vteam04",
+      "name": "Toxic Five",
+      "captain": "tf1",
+      "members": ["tf1", "tf2", "tf3", "tf4", "tf5"],
+      "tournamentId": "valorant2026",
+      "registrationId": "valorreg04",
+      "status": "accepted"
+    },
+    {
+      "id": "vteam05",
+      "name": "Night Raiders",
+      "captain": "nr1",
+      "members": ["nr1", "nr2", "nr3", "nr4", "nr5"],
+      "tournamentId": "valorant2026",
+      "registrationId": "valorreg05",
+      "status": "accepted"
+    },
+    {
+      "id": "vteam06",
+      "name": "Cyber Eagles",
+      "captain": "ce1",
+      "members": ["ce1", "ce2", "ce3", "ce4", "ce5"],
+      "tournamentId": "valorant2026",
+      "registrationId": "valorreg06",
+      "status": "accepted"
+    },
+    {
+      "id": "vteam07",
+      "name": "Dark Vipers",
+      "captain": "dv1",
+      "members": ["dv1", "dv2", "dv3", "dv4", "dv5"],
+      "tournamentId": "valorant2026",
+      "registrationId": "valorreg07",
+      "status": "accepted"
+    },
+    {
+      "id": "vteam08",
+      "name": "Storm Breakers",
+      "captain": "sb1",
+      "members": ["sb1", "sb2", "sb3", "sb4", "sb5"],
+      "tournamentId": "valorant2026",
+      "registrationId": "valorreg08",
+      "status": "accepted"
+    },
+
+    {
+      "id": "rteam01",
+      "name": "Rocket Legends",
+      "captain": "rl1",
+      "members": ["rl1", "rl2", "rl3"],
+      "tournamentId": "rocket2026",
+      "registrationId": "rocketreg01",
+      "status": "accepted"
+    },
+    {
+      "id": "rteam02",
+      "name": "Turbo Boost",
+      "captain": "tb1",
+      "members": ["tb1", "tb2", "tb3"],
+      "tournamentId": "rocket2026",
+      "registrationId": "rocketreg02",
+      "status": "accepted"
+    },
+    {
+      "id": "rteam03",
+      "name": "Air Drifters",
+      "captain": "ad1",
+      "members": ["ad1", "ad2", "ad3"],
+      "tournamentId": "rocket2026",
+      "registrationId": "rocketreg03",
+      "status": "accepted"
+    },
+    {
+      "id": "rteam04",
+      "name": "Goal Hunters",
+      "captain": "gh1",
+      "members": ["gh1", "gh2", "gh3"],
+      "tournamentId": "rocket2026",
+      "registrationId": "rocketreg04",
+      "status": "accepted"
+    },
+    {
+      "id": "rteam05",
+      "name": "Neon Boost",
+      "captain": "nb1",
+      "members": ["nb1", "nb2", "nb3"],
+      "tournamentId": "rocket2026",
+      "registrationId": "rocketreg05",
+      "status": "accepted"
+    },
+    {
+      "id": "rteam06",
+      "name": "Sky Racers",
+      "captain": "sr1",
+      "members": ["sr1", "sr2", "sr3"],
+      "tournamentId": "rocket2026",
+      "registrationId": "rocketreg06",
+      "status": "accepted"
+    },
+    {
+      "id": "rteam07",
+      "name": "Velocity",
+      "captain": "vel1",
+      "members": ["vel1", "vel2", "vel3"],
+      "tournamentId": "rocket2026",
+      "registrationId": "rocketreg07",
+      "status": "accepted"
+    },
+    {
+      "id": "rteam08",
+      "name": "Golden Goals",
+      "captain": "gg1",
+      "members": ["gg1", "gg2", "gg3"],
+      "tournamentId": "rocket2026",
+      "registrationId": "rocketreg08",
+      "status": "accepted"
     }
   ],
   "matches": [
     {
       "tournamentId": "BVGvR9v_A6g",
       "game": "Valorant",
-      "teams": [
-        "NOVA",
-        "VORTEX"
-      ],
+      "teams": ["NOVA", "VORTEX"],
       "winner": "NOVA",
       "id": "zLnCEPQO7Rk",
       "score1": 7,
@@ -732,10 +744,7 @@
     {
       "tournamentId": "BVGvR9v_A6g",
       "game": "Valorant",
-      "teams": [
-        "TITANS",
-        "ECLIPSE"
-      ],
+      "teams": ["TITANS", "ECLIPSE"],
       "winner": "TITANS",
       "id": "5fEEYNSkUPk",
       "score1": 3,
@@ -744,10 +753,7 @@
     {
       "tournamentId": "BVGvR9v_A6g",
       "game": "Valorant",
-      "teams": [
-        "PHOENIX",
-        "RAPTORS"
-      ],
+      "teams": ["PHOENIX", "RAPTORS"],
       "winner": "RAPTORS",
       "id": "NbluqinvFHo",
       "score1": 1,
@@ -756,10 +762,7 @@
     {
       "tournamentId": "BVGvR9v_A6g",
       "game": "Valorant",
-      "teams": [
-        "dede",
-        "SPECTRE"
-      ],
+      "teams": ["dede", "SPECTRE"],
       "winner": "SPECTRE",
       "id": "kP8omCCU5YI"
     },
@@ -767,10 +770,7 @@
       "tournamentId": "BVGvR9v_A6g",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "NOVA",
-        "TITANS"
-      ],
+      "teams": ["NOVA", "TITANS"],
       "winner": "TITANS",
       "id": "kXId5Q8wPw4",
       "score1": 2,
@@ -780,10 +780,7 @@
       "tournamentId": "BVGvR9v_A6g",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "RAPTORS",
-        "SPECTRE"
-      ],
+      "teams": ["RAPTORS", "SPECTRE"],
       "winner": "RAPTORS",
       "id": "269CB9dKOAU",
       "score1": 15,
@@ -793,10 +790,7 @@
       "tournamentId": "BVGvR9v_A6g",
       "game": "Valorant",
       "round": 3,
-      "teams": [
-        "TITANS",
-        "RAPTORS"
-      ],
+      "teams": ["TITANS", "RAPTORS"],
       "winner": "TITANS",
       "id": "8_14X-s2AQw",
       "score1": 13,
@@ -806,10 +800,7 @@
       "tournamentId": "wk85P2Fgu2Q",
       "game": "Counter-Strike",
       "round": 1,
-      "teams": [
-        "Pixel Raiders",
-        "Les Foudres"
-      ],
+      "teams": ["Pixel Raiders", "Les Foudres"],
       "winner": "Pixel Raiders",
       "id": "gKQc4N_SMzg",
       "score1": 1,
@@ -819,10 +810,7 @@
       "tournamentId": "wk85P2Fgu2Q",
       "game": "Counter-Strike",
       "round": 1,
-      "teams": [
-        "oula",
-        "Shadow Wolves"
-      ],
+      "teams": ["oula", "Shadow Wolves"],
       "winner": "oula",
       "id": "WPQvZEJQJYs",
       "score1": 32,
@@ -832,10 +820,7 @@
       "tournamentId": "wk85P2Fgu2Q",
       "game": "Counter-Strike",
       "round": 1,
-      "teams": [
-        "Gigabyte",
-        "Les Rebelles"
-      ],
+      "teams": ["Gigabyte", "Les Rebelles"],
       "winner": "Les Rebelles",
       "id": "nixeQqcZ3wU",
       "score1": 1,
@@ -845,10 +830,7 @@
       "tournamentId": "wk85P2Fgu2Q",
       "game": "Counter-Strike",
       "round": 1,
-      "teams": [
-        "Team Nova",
-        "Frag Masters"
-      ],
+      "teams": ["Team Nova", "Frag Masters"],
       "winner": "Team Nova",
       "id": "mGp-8uiXCmE",
       "score1": 32,
@@ -858,10 +840,7 @@
       "tournamentId": "wk85P2Fgu2Q",
       "game": "Counter-Strike",
       "round": 2,
-      "teams": [
-        "Pixel Raiders",
-        "oula"
-      ],
+      "teams": ["Pixel Raiders", "oula"],
       "winner": "Pixel Raiders",
       "id": "tLqee9_AcxE",
       "score1": 13,
@@ -871,10 +850,7 @@
       "tournamentId": "wk85P2Fgu2Q",
       "game": "Counter-Strike",
       "round": 2,
-      "teams": [
-        "Les Rebelles",
-        "Team Nova"
-      ],
+      "teams": ["Les Rebelles", "Team Nova"],
       "winner": "Team Nova",
       "id": "_hDdCmI6QIM",
       "score1": 2,
@@ -884,10 +860,7 @@
       "tournamentId": "wk85P2Fgu2Q",
       "game": "Counter-Strike",
       "round": 3,
-      "teams": [
-        "Pixel Raiders",
-        "Team Nova"
-      ],
+      "teams": ["Pixel Raiders", "Team Nova"],
       "winner": "Pixel Raiders",
       "id": "2V90jp0Huws",
       "score1": 4,
@@ -897,10 +870,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "oueoueoue",
-        "Orbit Crew"
-      ],
+      "teams": ["oueoueoue", "Orbit Crew"],
       "winner": "Orbit Crew",
       "id": "8qf_s--h_V4",
       "score1": 10,
@@ -910,10 +880,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Quantum Leap",
-        "Les Aigles"
-      ],
+      "teams": ["Quantum Leap", "Les Aigles"],
       "winner": "Les Aigles",
       "id": "Wu9yVvWrQkk",
       "score1": 1,
@@ -923,10 +890,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Red Falcons",
-        "Pixel Punch"
-      ],
+      "teams": ["Red Falcons", "Pixel Punch"],
       "winner": "Red Falcons",
       "id": "SHfLWFDIMMQ",
       "score1": 1,
@@ -936,10 +900,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Wild Cards",
-        "Blue Storm"
-      ],
+      "teams": ["Wild Cards", "Blue Storm"],
       "winner": "Blue Storm",
       "id": "1lqHKcGpQjQ",
       "score1": 3,
@@ -949,10 +910,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Iron Wolves",
-        "Night Owls"
-      ],
+      "teams": ["Iron Wolves", "Night Owls"],
       "winner": "Night Owls",
       "id": "hEl-8Oo8v_s",
       "score1": 3,
@@ -962,10 +920,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Echo Team",
-        "Thunder Cats"
-      ],
+      "teams": ["Echo Team", "Thunder Cats"],
       "winner": "Echo Team",
       "id": "Oyrz8IaU14U",
       "score1": 4,
@@ -975,10 +930,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Les Titans",
-        "Cyber Lynx"
-      ],
+      "teams": ["Les Titans", "Cyber Lynx"],
       "winner": "Cyber Lynx",
       "id": "jPMKwT8ARqM",
       "score1": 2,
@@ -988,10 +940,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Rocket Frogs",
-        "Zero Gravity"
-      ],
+      "teams": ["Rocket Frogs", "Zero Gravity"],
       "winner": "Rocket Frogs",
       "id": "CsxK20ZHaag",
       "score1": 6,
@@ -1001,10 +950,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Glitch Hunters",
-        "Les Pirates"
-      ],
+      "teams": ["Glitch Hunters", "Les Pirates"],
       "winner": "Glitch Hunters",
       "id": "2SmMbmqjPxs",
       "score1": 4,
@@ -1014,10 +960,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Silent Bears",
-        "Les Corsaires"
-      ],
+      "teams": ["Silent Bears", "Les Corsaires"],
       "winner": "Les Corsaires",
       "id": "TASCXYjEflY",
       "score1": 3,
@@ -1027,10 +970,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Dark Matter",
-        "Hyper Drive"
-      ],
+      "teams": ["Dark Matter", "Hyper Drive"],
       "winner": "Hyper Drive",
       "id": "uPzXtkvCosQ",
       "score1": 2,
@@ -1040,10 +980,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Ghost Squad",
-        "Les Invincibles"
-      ],
+      "teams": ["Ghost Squad", "Les Invincibles"],
       "winner": "Les Invincibles",
       "id": "dtxIvrqrsFM",
       "score1": 1,
@@ -1053,10 +990,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Les Dragons",
-        "Fire Ants"
-      ],
+      "teams": ["Les Dragons", "Fire Ants"],
       "winner": "Les Dragons",
       "id": "J-HQRGrdEPg",
       "score1": 4,
@@ -1066,10 +1000,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Neon Sharks",
-        "Solar Flare"
-      ],
+      "teams": ["Neon Sharks", "Solar Flare"],
       "winner": "Neon Sharks",
       "id": "D-7hAINVdP0",
       "score1": 32,
@@ -1079,10 +1010,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Cold Steel",
-        "Les Samouraïs"
-      ],
+      "teams": ["Cold Steel", "Les Samouraïs"],
       "winner": "Les Samouraïs",
       "id": "KzOXZP-94ls",
       "score1": 1,
@@ -1092,10 +1020,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 1,
-      "teams": [
-        "Les Vipères",
-        "Turbo Snails"
-      ],
+      "teams": ["Les Vipères", "Turbo Snails"],
       "winner": "Les Vipères",
       "id": "dw4batVs0Uw",
       "score1": 4,
@@ -1105,10 +1030,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "Orbit Crew",
-        "Les Aigles"
-      ],
+      "teams": ["Orbit Crew", "Les Aigles"],
       "winner": null,
       "id": "sIRWwzGl3Cg"
     },
@@ -1116,10 +1038,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "Red Falcons",
-        "Blue Storm"
-      ],
+      "teams": ["Red Falcons", "Blue Storm"],
       "winner": null,
       "id": "TNI9gpm4tnY"
     },
@@ -1127,10 +1046,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "Night Owls",
-        "Echo Team"
-      ],
+      "teams": ["Night Owls", "Echo Team"],
       "winner": null,
       "id": "Th9auEN2zdo"
     },
@@ -1138,10 +1054,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "Cyber Lynx",
-        "Rocket Frogs"
-      ],
+      "teams": ["Cyber Lynx", "Rocket Frogs"],
       "winner": null,
       "id": "zubjLba8Wjw"
     },
@@ -1149,10 +1062,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "Glitch Hunters",
-        "Les Corsaires"
-      ],
+      "teams": ["Glitch Hunters", "Les Corsaires"],
       "winner": null,
       "id": "QlXOjKnYpfI"
     },
@@ -1160,10 +1070,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "Hyper Drive",
-        "Les Invincibles"
-      ],
+      "teams": ["Hyper Drive", "Les Invincibles"],
       "winner": null,
       "id": "pFYEeOlwfzw"
     },
@@ -1171,10 +1078,7 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "Les Dragons",
-        "Neon Sharks"
-      ],
+      "teams": ["Les Dragons", "Neon Sharks"],
       "winner": null,
       "id": "-Br9i8K6KoA"
     },
@@ -1182,21 +1086,366 @@
       "tournamentId": "wPA-hjvdxY0",
       "game": "Valorant",
       "round": 2,
-      "teams": [
-        "Les Samouraïs",
-        "Les Vipères"
-      ],
+      "teams": ["Les Samouraïs", "Les Vipères"],
       "winner": null,
       "id": "4ibJR6KLWNc"
+    },
+    {
+      "id": "wm01",
+      "tournamentId": "winter2026",
+      "game": "Counter-Strike",
+      "round": 1,
+      "teams": ["Frost Wolves", "Ice Breakers"],
+      "score1": 13,
+      "score2": 8,
+      "winner": "Frost Wolves"
+    },
+    {
+      "id": "wm02",
+      "tournamentId": "winter2026",
+      "game": "Counter-Strike",
+      "round": 1,
+      "teams": ["Arctic Storm", "Blizzard"],
+      "score1": 10,
+      "score2": 13,
+      "winner": "Blizzard"
+    },
+    {
+      "id": "wm03",
+      "tournamentId": "winter2026",
+      "game": "Counter-Strike",
+      "round": 1,
+      "teams": ["Polar Gaming", "Glacier"],
+      "score1": 13,
+      "score2": 7,
+      "winner": "Polar Gaming"
+    },
+    {
+      "id": "wm04",
+      "tournamentId": "winter2026",
+      "game": "Counter-Strike",
+      "round": 1,
+      "teams": ["Snow Hunters", "Frozen Titans"],
+      "score1": 9,
+      "score2": 13,
+      "winner": "Frozen Titans"
+    },
+    {
+      "id": "wm05",
+      "tournamentId": "winter2026",
+      "game": "Counter-Strike",
+      "round": 2,
+      "teams": ["Frost Wolves", "Blizzard"],
+      "score1": 13,
+      "score2": 11,
+      "winner": "Frost Wolves"
+    },
+    {
+      "id": "wm06",
+      "tournamentId": "winter2026",
+      "game": "Counter-Strike",
+      "round": 2,
+      "teams": ["Polar Gaming", "Frozen Titans"],
+      "score1": 8,
+      "score2": 13,
+      "winner": "Frozen Titans"
+    },
+    {
+      "id": "wm07",
+      "tournamentId": "winter2026",
+      "game": "Counter-Strike",
+      "round": 3,
+      "teams": ["Frost Wolves", "Frozen Titans"],
+      "score1": 16,
+      "score2": 14,
+      "winner": "Frost Wolves"
+    },
+
+    {
+      "id": "vm01",
+      "tournamentId": "valorant2026",
+      "game": "Valorant",
+      "round": 1,
+      "teams": ["Valor Knights", "Red Phoenix"],
+      "score1": 13,
+      "score2": 5,
+      "winner": "Valor Knights"
+    },
+    {
+      "id": "vm02",
+      "tournamentId": "valorant2026",
+      "game": "Valorant",
+      "round": 1,
+      "teams": ["Silent Aim", "Toxic Five"],
+      "score1": 9,
+      "score2": 13,
+      "winner": "Toxic Five"
+    },
+    {
+      "id": "vm03",
+      "tournamentId": "valorant2026",
+      "game": "Valorant",
+      "round": 1,
+      "teams": ["Night Raiders", "Cyber Eagles"],
+      "score1": 13,
+      "score2": 11,
+      "winner": "Night Raiders"
+    },
+    {
+      "id": "vm04",
+      "tournamentId": "valorant2026",
+      "game": "Valorant",
+      "round": 1,
+      "teams": ["Dark Vipers", "Storm Breakers"],
+      "score1": 7,
+      "score2": 13,
+      "winner": "Storm Breakers"
+    },
+    {
+      "id": "vm05",
+      "tournamentId": "valorant2026",
+      "game": "Valorant",
+      "round": 2,
+      "teams": ["Valor Knights", "Toxic Five"],
+      "score1": 13,
+      "score2": 10,
+      "winner": "Valor Knights"
+    },
+    {
+      "id": "vm06",
+      "tournamentId": "valorant2026",
+      "game": "Valorant",
+      "round": 2,
+      "teams": ["Night Raiders", "Storm Breakers"],
+      "score1": 11,
+      "score2": 13,
+      "winner": "Storm Breakers"
+    },
+    {
+      "id": "vm07",
+      "tournamentId": "valorant2026",
+      "game": "Valorant",
+      "round": 3,
+      "teams": ["Valor Knights", "Storm Breakers"],
+      "score1": 14,
+      "score2": 12,
+      "winner": "Valor Knights"
+    },
+
+    {
+      "id": "rm01",
+      "tournamentId": "rocket2026",
+      "game": "Rocket League",
+      "round": 1,
+      "teams": ["Rocket Legends", "Turbo Boost"],
+      "score1": 4,
+      "score2": 2,
+      "winner": "Rocket Legends"
+    },
+    {
+      "id": "rm02",
+      "tournamentId": "rocket2026",
+      "game": "Rocket League",
+      "round": 1,
+      "teams": ["Air Drifters", "Goal Hunters"],
+      "score1": 1,
+      "score2": 3,
+      "winner": "Goal Hunters"
+    },
+    {
+      "id": "rm03",
+      "tournamentId": "rocket2026",
+      "game": "Rocket League",
+      "round": 1,
+      "teams": ["Neon Boost", "Sky Racers"],
+      "score1": 5,
+      "score2": 2,
+      "winner": "Neon Boost"
+    },
+    {
+      "id": "rm04",
+      "tournamentId": "rocket2026",
+      "game": "Rocket League",
+      "round": 1,
+      "teams": ["Velocity", "Golden Goals"],
+      "score1": 2,
+      "score2": 4,
+      "winner": "Golden Goals"
+    },
+    {
+      "id": "rm05",
+      "tournamentId": "rocket2026",
+      "game": "Rocket League",
+      "round": 2,
+      "teams": ["Rocket Legends", "Goal Hunters"],
+      "score1": 3,
+      "score2": 2,
+      "winner": "Rocket Legends"
+    },
+    {
+      "id": "rm06",
+      "tournamentId": "rocket2026",
+      "game": "Rocket League",
+      "round": 2,
+      "teams": ["Neon Boost", "Golden Goals"],
+      "score1": 1,
+      "score2": 3,
+      "winner": "Golden Goals"
+    },
+    {
+      "id": "rm07",
+      "tournamentId": "rocket2026",
+      "game": "Rocket League",
+      "round": 3,
+      "teams": ["Rocket Legends", "Golden Goals"],
+      "score1": 2,
+      "score2": 4,
+      "winner": "Golden Goals"
     }
   ],
   "predictions": [
     {
+      "id": "pred001",
       "matchId": "zLnCEPQO7Rk",
-      "browserId": "31289ded38fa2710b3fad26d278f41c9",
-      "team": "NOVA",
       "nickname": "43t43",
-      "id": "-sO842ATUjo"
+      "team": "NOVA",
+      "browserId": "31289ded38fa2710b3fad26d278f41c9"
+    },
+    {
+      "id": "pred002",
+      "matchId": "zLnCEPQO7Rk",
+      "nickname": "GamerPro",
+      "team": "VORTEX",
+      "browserId": "browser002"
+    },
+    {
+      "id": "pred003",
+      "matchId": "5fEEYNSkUPk",
+      "nickname": "43t43",
+      "team": "TITANS",
+      "browserId": "31289ded38fa2710b3fad26d278f41c9"
+    },
+    {
+      "id": "pred004",
+      "matchId": "5fEEYNSkUPk",
+      "nickname": "Shadow",
+      "team": "ECLIPSE",
+      "browserId": "browser003"
+    },
+    {
+      "id": "pred005",
+      "matchId": "NbluqinvFHo",
+      "nickname": "GamerPro",
+      "team": "RAPTORS",
+      "browserId": "browser002"
+    },
+    {
+      "id": "wp01",
+      "matchId": "wm01",
+      "browserId": "demo001",
+      "nickname": "GamerPro",
+      "team": "Frost Wolves"
+    },
+    {
+      "id": "wp02",
+      "matchId": "wm02",
+      "browserId": "demo001",
+      "nickname": "GamerPro",
+      "team": "Blizzard"
+    },
+    {
+      "id": "wp03",
+      "matchId": "wm07",
+      "browserId": "demo001",
+      "nickname": "GamerPro",
+      "team": "Frost Wolves"
+    },
+    {
+      "id": "wp04",
+      "matchId": "wm01",
+      "browserId": "demo002",
+      "nickname": "Shadow",
+      "team": "Ice Breakers"
+    },
+    {
+      "id": "wp05",
+      "matchId": "wm02",
+      "browserId": "demo002",
+      "nickname": "Shadow",
+      "team": "Arctic Storm"
+    },
+    {
+      "id": "wp06",
+      "matchId": "wm07",
+      "browserId": "demo002",
+      "nickname": "Shadow",
+      "team": "Frozen Titans"
+    },
+    {
+      "id": "vp01",
+      "matchId": "vm01",
+      "browserId": "demo003",
+      "nickname": "Player01",
+      "team": "Valor Knights"
+    },
+    {
+      "id": "vp02",
+      "matchId": "vm02",
+      "browserId": "demo003",
+      "nickname": "Player01",
+      "team": "Toxic Five"
+    },
+    {
+      "id": "vp03",
+      "matchId": "vm07",
+      "browserId": "demo003",
+      "nickname": "Player01",
+      "team": "Valor Knights"
+    },
+    {
+      "id": "rp01",
+      "matchId": "rm01",
+      "browserId": "demo004",
+      "nickname": "EsportFan",
+      "team": "Turbo Boost"
+    },
+    {
+      "id": "rp02",
+      "matchId": "rm04",
+      "browserId": "demo004",
+      "nickname": "EsportFan",
+      "team": "Golden Goals"
+    },
+    {
+      "id": "rp03",
+      "matchId": "rm07",
+      "browserId": "demo004",
+      "nickname": "EsportFan",
+      "team": "Golden Goals"
+    },
+    {
+      "id": "pred001",
+      "matchId": "zLnCEPQO7Rk",
+      "tournamentId": "BVGvR9v_A6g",
+      "browserId": "browser001",
+      "nickname": "Gamer42",
+      "team": "NOVA"
+    },
+    {
+      "id": "pred002",
+      "matchId": "5fEEYNSkUPk",
+      "tournamentId": "BVGvR9v_A6g",
+      "browserId": "browser002",
+      "nickname": "ProPlayer",
+      "team": "TITANS"
+    },
+    {
+      "id": "pred003",
+      "matchId": "NbluqinvFHo",
+      "tournamentId": "BVGvR9v_A6g",
+      "browserId": "browser001",
+      "nickname": "Gamer42",
+      "team": "RAPTORS"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

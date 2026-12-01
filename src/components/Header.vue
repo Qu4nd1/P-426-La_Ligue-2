@@ -31,6 +31,7 @@ const tournamentId = route.params.tournamentId;
       <RouterLink :to="{ name: 'home', hash: '#fonctionnement' }">
         Fonctionnement
       </RouterLink>
+      <RouterLink :to="{ name: 'predictions' }"> Pronostics </RouterLink>
 
       <RouterLink :to="{ name: 'classement' }"> Classement </RouterLink>
 
