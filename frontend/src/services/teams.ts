@@ -8,6 +8,8 @@ export interface Team {
   logoUrl?: string | null
   captainId: number | null
   createdAt?: string
+  teamMembers?: { userId: number; leftAt?: string | null }[]
+  tournamentEntries?: { id: number; status?: string | null; tournament?: { id: number; name: string } }[]
   captain?: { id: number; username?: string; fullName?: string } | null
 }
 
@@ -104,4 +106,8 @@ export async function cancelTeamInvitation(teamId: number, invitationId: number)
   await apiClient.delete(`/teams/${teamId}/invitations/${invitationId}`, {
     headers: { 'X-Requires-Auth': 'true' },
   })
+}
+
+export async function leaveTeam(teamId: number): Promise<void> {
+  await apiClient.delete(`/teams/${teamId}/members/me`, { headers: { 'X-Requires-Auth': 'true' } })
 }

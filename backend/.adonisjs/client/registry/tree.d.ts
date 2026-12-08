@@ -46,7 +46,16 @@ export interface ApiDefinition {
       destroy: typeof routes['tournaments.matches.destroy']
     }
   }
+  tournamentsEntries: {
+    review: typeof routes['tournaments_entries.review']
+    index: typeof routes['tournaments_entries.index']
+    show: typeof routes['tournaments_entries.show']
+    store: typeof routes['tournaments_entries.store']
+    destroy: typeof routes['tournaments_entries.destroy']
+  }
   matches: {
+    generateBracket: typeof routes['matches.generate_bracket']
+    linkBracket: typeof routes['matches.link_bracket']
     predictions: {
       index: typeof routes['matches.predictions.index']
       store: typeof routes['matches.predictions.store']
@@ -61,12 +70,6 @@ export interface ApiDefinition {
     store: typeof routes['team_members.store']
     leave: typeof routes['team_members.leave']
     destroy: typeof routes['team_members.destroy']
-  }
-  tournamentsEntries: {
-    index: typeof routes['tournaments_entries.index']
-    show: typeof routes['tournaments_entries.show']
-    store: typeof routes['tournaments_entries.store']
-    destroy: typeof routes['tournaments_entries.destroy']
   }
   teamInvitations: {
     store: typeof routes['team_invitations.store']

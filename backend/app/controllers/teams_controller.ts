@@ -12,6 +12,8 @@ export default class TeamsController {
    */
   async index({}: HttpContext) {
 		return await Team.query().orderBy('name').preload('captain')
+      .preload('teamMembers', (query) => { query.whereNull('left_at') })
+      .preload('tournamentEntries', (query) => { query.preload('tournament') })
 	}
 
   /**
@@ -38,7 +40,7 @@ export default class TeamsController {
    * Show individual record
    */
   async show({ params }: HttpContext) {
-		return await Team.query().where('id', params.id).preload('captain').preload('teamMembers', (query) => {query.preload('user')}).preload('tournamentEntries', (query) =>{query.preload('tournament')} ).firstOrFail()
+		return await Team.query().where('id', params.id).preload('captain').preload('teamMembers', (query) => {query.whereNull('left_at').preload('user')}).preload('tournamentEntries', (query) =>{query.preload('tournament')} ).firstOrFail()
 	}
 
   /**

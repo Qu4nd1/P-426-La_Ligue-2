@@ -28,7 +28,7 @@ export default class extends BaseSeeder {
         gameId: rocketLeague.id,
         organizerId: admin.id,
         maxTeams: 8,
-        status: 'open',
+        status: 'ongoing',
         registrationDeadline: DateTime.fromISO('2027-02-15T23:59:00'),
         startsAt: DateTime.fromISO('2027-02-20T14:00:00'),
         endsAt: DateTime.fromISO('2027-02-21T20:00:00'),

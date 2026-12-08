@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { ApiError } from '@/services/api'
 import TeamInvitationsBell from '@/components/TeamInvitationsBell.vue'
-import { createTeam, deleteTeam, inviteTeamMember, listTeams, type Team } from '@/services/teams'
+import { createTeam, deleteTeam, inviteTeamMember, listTeams, leaveTeam, type Team } from '@/services/teams'
 
 const auth = useAuthStore()
 const teams = ref<Team[]>([])
@@ -95,11 +95,30 @@ async function submitInvite() {
 
 const isLoggedIn = computed(() => auth.isAuthenticated)
 const myId = computed(() => Number(auth.user?.id))
-const myTeams = computed(() => teams.value.filter(t => Number(t.captainId) === myId.value))
+function isMember(team: Team) {
+  return isLoggedIn.value && (Number(team.captainId) === myId.value ||
+    !!team.teamMembers?.some(m => Number(m.userId) === myId.value && !m.leftAt))
+}
+const myTeams = computed(() => teams.value.filter(isMember))
+const leaving = ref<number | null>(null)
+const leaveError = ref('')
+async function quitTeam(team: Team) {
+  if (!isMember(team) || Number(team.captainId) === myId.value || leaving.value !== null) return
+  if (!window.confirm(`Quitter l'équipe ${team.name} ?`)) return
+  leaving.value = team.id
+  leaveError.value = ''; success.value = ''
+  try {
+    await leaveTeam(team.id)
+    team.teamMembers = team.teamMembers?.filter(m => Number(m.userId) !== myId.value)
+    success.value = `Tu as quitté l'équipe ${team.name}.`
+    await refreshTeams()
+  } catch (error) { leaveError.value = error instanceof Error ? error.message : 'Départ impossible.' }
+  finally { leaving.value = null }
+}
 const filteredTeams = computed(() => {
   const query = search.value.trim().toLocaleLowerCase()
   return teams.value.filter(t => {
-    if (filter.value === 'mine' && Number(t.captainId) !== myId.value) return false
+    if (filter.value === 'mine' && !isMember(t)) return false
     return !query || [t.name, t.tag, t.description ?? ''].some(v => v.toLocaleLowerCase().includes(query))
   })
 })
@@ -169,6 +188,8 @@ async function submitCreate() {
 }
 
 onMounted(refreshTeams)
+onMounted(() => window.addEventListener('focus', refreshTeams))
+onUnmounted(() => window.removeEventListener('focus', refreshTeams))
 onMounted(() => window.addEventListener('la-ligue:teams-changed', refreshTeams))
 onUnmounted(() => window.removeEventListener('la-ligue:teams-changed', refreshTeams))
 </script>
@@ -191,12 +212,13 @@ onUnmounted(() => window.removeEventListener('la-ligue:teams-changed', refreshTe
       </div>
     </div>
 
+    <p v-if="leaveError" role="alert" class="mb-6 rounded-xl border border-danger/30 bg-danger/10 p-3 text-danger">{{ leaveError }}</p>
     <p v-if="success" role="status" class="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">{{ success }}</p>
 
     <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-wrap items-center gap-3 text-sm text-[#B3B3C5]">
         <span class="rounded-lg border border-[#2A2A38] bg-[#171722] px-3 py-2">{{ teams.length }} équipe{{ teams.length > 1 ? 's' : '' }}</span>
-        <span v-if="isLoggedIn" class="rounded-lg border border-[#2A2A38] bg-[#171722] px-3 py-2">{{ myTeams.length }} créée{{ myTeams.length > 1 ? 's' : '' }} par toi</span>
+        <span v-if="isLoggedIn" class="rounded-lg border border-[#2A2A38] bg-[#171722] px-3 py-2">{{ myTeams.length }} dans mes équipes</span>
       </div>
       <div class="flex flex-col gap-3 sm:flex-row">
         <div v-if="isLoggedIn" class="flex rounded-xl border border-[#2A2A38] bg-[#171722] p-1 text-sm">
@@ -214,7 +236,7 @@ onUnmounted(() => window.removeEventListener('la-ligue:teams-changed', refreshTe
       <button type="button" class="text-sm font-semibold text-[#B6A4FF] hover:underline" @click="refreshTeams">Réessayer</button>
     </div>
     <div v-else-if="!filteredTeams.length" class="rounded-2xl border border-[#2A2A38] bg-[#171722] px-6 py-14 text-center text-[#A7A7BA]">
-      {{ search ? 'Aucune équipe ne correspond à ta recherche.' : filter === 'mine' ? "Tu n'as pas encore créé d'équipe." : 'Aucune équipe pour le moment.' }}
+      {{ search ? 'Aucune équipe ne correspond à ta recherche.' : filter === 'mine' ? "Tu ne fais partie d’aucune équipe." : 'Aucune équipe pour le moment.' }}
     </div>
 
     <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -225,6 +247,7 @@ onUnmounted(() => window.removeEventListener('la-ligue:teams-changed', refreshTe
             <span v-else class="text-xl font-extrabold tracking-tight text-[#B6A4FF]">{{ team.tag?.slice(0, 3).toUpperCase() || team.name.slice(0, 2).toUpperCase() }}</span>
           </div>
           <span v-if="Number(team.captainId) === myId && isLoggedIn" class="rounded-full border border-[#9683EC]/30 bg-[#9683EC]/10 px-3 py-1 text-xs font-semibold text-[#C1B3FF]">Capitaine</span>
+          <span v-else-if="isMember(team)" class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Membre</span>
           <span v-else class="rounded-lg bg-[#242433] px-3 py-1 text-xs font-semibold text-[#A7A7BA]">{{ team.tag }}</span>
         </div>
         <h2 class="truncate text-xl font-bold" :title="team.name">{{ team.name }}</h2>
@@ -234,6 +257,14 @@ onUnmounted(() => window.removeEventListener('la-ligue:teams-changed', refreshTe
           <span v-if="team.captain?.username">Capitaine : {{ team.captain.username }}</span>
           <span v-else>Équipe #{{ team.id }}</span>
         </div>
+        <div v-if="isMember(team) && team.tournamentEntries?.length" class="mt-4 space-y-2 border-t border-border-custom pt-4">
+          <p class="text-xs font-semibold text-text-muted">Inscriptions aux tournois</p>
+          <div v-for="entry in team.tournamentEntries" :key="entry.id" class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <RouterLink v-if="entry.tournament" :to="`/tournaments/${entry.tournament.id}`" class="text-text-secondary hover:text-primary">{{ entry.tournament.name }}</RouterLink>
+            <span :class="entry.status === 'accepted' ? 'text-success' : entry.status === 'refused' ? 'text-danger' : 'text-warning'">{{ entry.status === 'accepted' ? 'Acceptée' : entry.status === 'refused' ? 'Refusée' : 'En attente' }}</span>
+          </div>
+        </div>
+        <button v-if="isMember(team) && Number(team.captainId) !== myId" :disabled="leaving !== null" class="mt-4 w-full rounded-xl border border-danger/30 bg-danger/10 px-4 py-2.5 text-sm font-semibold text-danger transition hover:bg-danger/20 disabled:opacity-50" @click="quitTeam(team)">{{ leaving === team.id ? 'Départ…' : 'Quitter l’équipe' }}</button>
         <div v-if="isLoggedIn && Number(team.captainId) === myId" class="mt-4 flex flex-wrap gap-2">
           <button type="button"
             class="inline-flex min-h-10 flex-1 items-center justify-center rounded-xl border border-[#9683EC]/50 bg-[#9683EC]/10 px-4 text-sm font-semibold text-[#C6BAFF] hover:bg-[#9683EC]/20"

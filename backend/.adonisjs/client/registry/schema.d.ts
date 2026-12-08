@@ -320,6 +320,45 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['destroy']>>>
     }
   }
+  'tournaments_entries.review': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/tournaments/:tournamentId/entries/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { tournamentId: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/tournaments_entries_controller').default['review']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/tournaments_entries_controller').default['review']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/tournaments_entries_controller').default['review']>>>
+    }
+  }
+  'matches.generate_bracket': {
+    methods: ["POST"]
+    pattern: '/api/v1/tournaments/:tournament_id/bracket'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { tournament_id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['generateBracket']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['generateBracket']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['generateBracket']>>>
+    }
+  }
+  'matches.link_bracket': {
+    methods: ["POST"]
+    pattern: '/api/v1/tournaments/:tournament_id/bracket/link'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { tournament_id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['linkBracket']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['linkBracket']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['linkBracket']>>>
+    }
+  }
   'matches.predictions.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/matches/:match_id/predictions'

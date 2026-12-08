@@ -191,13 +191,13 @@ const edges = computed<Edge[]>(() => {
   return result
 })
 
-function teamFor(entry: Entry | null | undefined, entryId?: number): Entry | undefined {
+function teamFor(entry: Entry | null | undefined, entryId?: number | null): Entry | undefined {
   if (entry?.team) return entry
   if (entryId != null) return props.entries?.find(e => e.id === entryId) ?? entry ?? undefined
   return entry ?? undefined
 }
 
-function labelFor(entry: Entry | null | undefined, entryId?: number): string {
+function labelFor(entry: Entry | null | undefined, entryId?: number | null): string {
   const matched = teamFor(entry, entryId)
   return matched?.team?.name ?? 'À déterminer'
 }
@@ -289,7 +289,7 @@ function formatRound(number: number, index: number, total: number): string {
             <div class="flex h-7 items-center justify-between border-b border-border-custom/70 px-3 text-[10px] text-text-muted">
               <span>Match #{{ card.match.id }}</span>
               <span :class="card.match.status === 'completed' ? 'text-success' : 'text-text-muted'">
-                {{ card.match.status === 'completed' ? 'Terminé' : card.match.status === 'live' ? 'En cours' : 'À venir' }}
+                {{ card.match.resultType?.startsWith('forfeit') ? 'Forfait' : card.match.status === 'completed' ? 'Terminé' : ['live', 'ongoing'].includes(card.match.status) ? 'En cours' : card.match.status === 'scheduled' && card.match.replayCount ? 'À rejouer' : 'À venir' }}
               </span>
             </div>
             <div class="flex h-[48px] items-center justify-between gap-2 border-b border-border-custom/50 px-3 transition-opacity"

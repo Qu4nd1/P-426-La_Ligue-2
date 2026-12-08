@@ -28,7 +28,7 @@ export async function advanceWinnerInTransaction(
   trx: TransactionClientContract,
   match: {
     id: number; tournamentId: number; roundNumber: number
-    status: string; homeEntryId: number | null; awayEntryId: number | null
+    status: string | null; homeEntryId: number | null; awayEntryId: number | null
     homeScore: number | null; awayScore: number | null
   }
 ): Promise<void> {
@@ -61,7 +61,7 @@ export async function advanceWinnerInTransaction(
       next.round_number <= match.roundNumber) {
     throw new BracketProgressionError('Liaison bracket invalide.')
   }
-  if (next.status === 'completed') {
+  if (next.status !== 'scheduled') {
     throw new BracketProgressionError('Le match suivant est déjà terminé.')
   }
   const col = slot === 'home' ? 'home_entry_id' : 'away_entry_id'

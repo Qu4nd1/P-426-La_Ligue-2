@@ -47,22 +47,8 @@ export default class extends BaseSchema {
       // scheduled, live, completed...
       table.string('status', 20).defaultTo('scheduled')
 
-      // Prochain match du bracket
-      table
-        .integer('next_match_id')
-        .unsigned()
-        .nullable()
-        .references('id')
-        .inTable('matches')
-        .onDelete('SET NULL')
-
-      // Position du vainqueur dans le prochain match
-      // home ou away
-      table.string('next_match_slot', 4).nullable()
-
       // Index pour retrouver rapidement les matchs
       table.index(['tournament_id', 'round_number'])
-      table.index(['next_match_id'])
 
       // Dates de création et modification
       table.timestamp('created_at').notNullable().defaultTo(this.now())

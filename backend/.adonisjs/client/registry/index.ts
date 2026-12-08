@@ -152,6 +152,24 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"tournaments"],[1,"tournament_id"],[0,"matches"],[1,"id"]],
     types: placeholder as Registry['tournaments.matches.destroy']['types'],
   },
+  'tournaments_entries.review': {
+    methods: ["PATCH"],
+    pattern: '/api/v1/tournaments/:tournamentId/entries/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"tournaments"],[1,"tournamentId"],[0,"entries"],[1,"id"]],
+    types: placeholder as Registry['tournaments_entries.review']['types'],
+  },
+  'matches.generate_bracket': {
+    methods: ["POST"],
+    pattern: '/api/v1/tournaments/:tournament_id/bracket',
+    tokens: [[0,"api"],[0,"v1"],[0,"tournaments"],[1,"tournament_id"],[0,"bracket"]],
+    types: placeholder as Registry['matches.generate_bracket']['types'],
+  },
+  'matches.link_bracket': {
+    methods: ["POST"],
+    pattern: '/api/v1/tournaments/:tournament_id/bracket/link',
+    tokens: [[0,"api"],[0,"v1"],[0,"tournaments"],[1,"tournament_id"],[0,"bracket"],[0,"link"]],
+    types: placeholder as Registry['matches.link_bracket']['types'],
+  },
   'matches.predictions.index': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/matches/:match_id/predictions',

@@ -18,7 +18,7 @@ export interface Entry {
   id: number
   teamId?: number
   team?: Team
-  status?: string
+  status?: string | null
 }
 
 export interface Tournament {
@@ -47,6 +47,8 @@ export interface TournamentMatch {
   awayEntryId?: number | null
   nextMatchId?: number | null
   nextMatchSlot?: 'home' | 'away' | null
+  resultType?: 'played' | 'forfeit_home' | 'forfeit_away' | null
+  replayCount?: number
   homeEntry?: Entry | null
   awayEntry?: Entry | null
 }

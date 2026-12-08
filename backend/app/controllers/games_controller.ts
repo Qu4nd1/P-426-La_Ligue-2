@@ -1,4 +1,5 @@
 import Game from '#models/game'
+import Tournament from '#models/tournament'
 import { gameValidator } from '#validators/game'
 import { updateGameValidator } from '#validators/update_game'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -43,7 +44,10 @@ export default class GamesController {
    */
   async destroy({ params, response }: HttpContext) {
 		const game = await Game.findOrFail(params.id)
-		await game.delete()
+		if (await Tournament.query().where('game_id', game.id).first()) {
+      return response.conflict({ message: 'Ce jeu est utilisé par un tournoi et ne peut pas être supprimé.' })
+    }
+    await game.delete()
 		return response.noContent()
 	}
 }

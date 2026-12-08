@@ -6,6 +6,7 @@ import TournamentEntry from '#models/tournament_entry'
 import Prediction from '#models/prediction'
 import db from '@adonisjs/lucid/services/db'
 import { Exception } from '@adonisjs/core/exceptions'
+import { advanceWinnerInTransaction, BracketProgressionError } from '#services/bracket_progression_service'
 import PredictionScoringService from '#services/prediction_scoring_service'
 
 import { matchValidator, updateMatchValidator } from '#validators/match'
@@ -77,7 +78,7 @@ export default class MatchesController {
 
       const entry = await TournamentEntry.findOrFail(entryId)
 
-      if (entry.tournamentId !== tournament.id) {
+      if (entry.tournamentId !== tournament.id || entry.status !== 'accepted') {
         return response.badRequest({
           message: 'Les équipes doivent appartenir à ce tournoi',
         })
@@ -99,140 +100,159 @@ export default class MatchesController {
    * Modifier un match
    */
 
-  async update({ params, request, auth, response }: HttpContext) {
-    const user = await auth.getUserOrFail()
-
-    const tournament = await Tournament.findOrFail(params.tournament_id)
-
-    // Vérifier les autorisations
-    if (tournament.organizerId !== user.id && user.role !== 'admin') {
-      return response.forbidden({
-        message: "Vous n'êtes pas autorisé à modifier ce match",
-      })
-    }
-
+  async update({ params, request, response }: HttpContext) {
     const payload = await request.validateUsing(updateMatchValidator)
-
-    // Modifier le match et les pronostics dans une seule transaction
     const updatedMatch = await db.transaction(async (trx) => {
+      const tournament = await Tournament.query({ client: trx })
+        .where('id', params.tournament_id).forUpdate().firstOrFail()
       const match = await Match.query({ client: trx })
-        .where('id', params.id)
-        .where('tournament_id', tournament.id)
-        .forUpdate()
-        .firstOrFail()
-
-      console.log('BRACKET DEBUG', {
-        id: match.id,
-        nextMatchId: match.nextMatchId,
-        nextMatchSlot: match.nextMatchSlot,
-        homeEntryId: match.homeEntryId,
-        awayEntryId: match.awayEntryId,
-      })
-
-      // Empêcher la modification d'un résultat déjà validé
+        .where('id', params.id).where('tournament_id', tournament.id).forUpdate().firstOrFail()
+      if (match.status === 'completed') throw new Exception('Ce match est déjà terminé', { status: 409 })
+      if (['cancelled', 'completed'].includes(tournament.status ?? '')) {
+        throw new Exception('Ce tournoi est fermé', { status: 409 })
+      }
+      const { action, ...changes } = payload
+      if (action && (changes.status || changes.homeScore !== undefined || changes.awayScore !== undefined)) {
+        throw new Exception('Une seule action est autorisée', { status: 422 })
+      }
+      if (changes.status === 'scheduled' && match.status !== 'scheduled') {
+        throw new Exception('Utilisez l’action match à rejouer pour réinitialiser le match', { status: 409 })
+      }
+      if (action === 'replay' || action?.startsWith('forfeit') || changes.status === 'completed' ||
+          changes.status === 'ongoing' || changes.homeScore !== undefined || changes.awayScore !== undefined) {
+        if (match.homeEntryId == null || match.awayEntryId == null || match.homeEntryId === match.awayEntryId) {
+          throw new Exception('Deux équipes distinctes sont nécessaires', { status: 409 })
+        }
+        const eligible = await TournamentEntry.query({ client: trx }).where('tournament_id', tournament.id)
+          .whereIn('id', [match.homeEntryId, match.awayEntryId]).where('status', 'accepted')
+        if (eligible.length !== 2) throw new Exception('Les deux équipes doivent être acceptées', { status: 409 })
+      }
+      if (action === 'replay') {
+        match.merge({ status: 'scheduled', homeScore: null, awayScore: null, resultType: null,
+          replayCount: (match.replayCount ?? 0) + 1, scheduledAt: changes.scheduledAt ?? null })
+        await match.save()
+        await trx.from('predictions').where('match_id', match.id).update({ points_earned: 0 })
+        return match
+      }
+      if (action === 'forfeit_home' || action === 'forfeit_away') {
+        match.merge({ status: 'completed', homeScore: action === 'forfeit_home' ? 0 : 1,
+          awayScore: action === 'forfeit_away' ? 0 : 1, resultType: action })
+      } else {
+        // Un score live ne valide pas automatiquement le résultat.
+        const { scheduledAt, ...scores } = changes
+        match.merge(scores)
+        if (scheduledAt) match.scheduledAt = scheduledAt
+        if (changes.status === 'completed') match.resultType = 'played'
+      }
       if (match.status === 'completed') {
-        throw new Exception('Ce match est déjà terminé', {
-          status: 409,
-        })
-      }
-
-      const homeScore = payload.homeScore ?? match.homeScore
-      const awayScore = payload.awayScore ?? match.awayScore
-      const newStatus = payload.status ?? match.status
-
-      // Un match terminé doit avoir deux scores
-      if (
-        newStatus === 'completed' &&
-        (homeScore === null ||
-          homeScore === undefined ||
-          awayScore === null ||
-          awayScore === undefined)
-      ) {
-        throw new Exception('Les deux scores sont obligatoires pour terminer un match', {
-          status: 400,
-        })
-      }
-
-      // Enregistrer le résultat
-      match.merge(payload)
-      match.useTransaction(trx)
-      await match.save()
-
-      // Calculer les points si le match vient de se terminer
-      if (newStatus === 'completed') {
-        // Empêcher qu'un match se termine sur une égalité
-        if (homeScore === awayScore) {
-          throw new Exception('Un match doit avoir un vainqueur pour être terminé', { status: 400 })
+        // Ne jamais perdre un vainqueur si un tour suivant n'est pas relié.
+        const later = await Match.query({ client: trx }).where('tournament_id', tournament.id)
+          .where('round_number', '>', match.roundNumber).first()
+        if (later && match.nextMatchId == null) {
+          throw new Exception('Reliez d’abord le bracket existant dans l’administration.', { status: 409 })
         }
-
-        // Déterminer l'inscription gagnante
-        const winnerEntryId = homeScore! > awayScore! ? match.homeEntryId : match.awayEntryId
-
-        if (winnerEntryId === null) {
-          throw new Exception('Impossible de déterminer le vainqueur', { status: 400 })
+        try {
+          await advanceWinnerInTransaction(trx, match)
+        } catch (error) {
+          if (error instanceof BracketProgressionError) throw new Exception(error.message, { status: error.status })
+          throw error
         }
-
-        // Transférer le vainqueur vers le match suivant
-        if (match.nextMatchId !== null) {
-          if (match.nextMatchSlot !== 'home' && match.nextMatchSlot !== 'away') {
-            throw new Exception('Le créneau du prochain match est invalide', { status: 400 })
-          }
-
-          const nextMatch = await Match.query({ client: trx })
-            .where('id', match.nextMatchId)
-            .where('tournament_id', tournament.id)
-            .forUpdate()
-            .firstOrFail()
-
-          if (nextMatch.status === 'completed') {
-            throw new Exception('Le match suivant est déjà terminé', { status: 409 })
-          }
-
-          if (nextMatch.roundNumber <= match.roundNumber) {
-            throw new Exception('Le match suivant doit appartenir à un tour ultérieur', {
-              status: 400,
-            })
-          }
-
-          if (match.nextMatchSlot === 'home') {
-            if (nextMatch.homeEntryId !== null && nextMatch.homeEntryId !== winnerEntryId) {
-              throw new Exception('La place à domicile est déjà occupée', { status: 409 })
-            }
-
-            nextMatch.homeEntryId = winnerEntryId
-          } else {
-            if (nextMatch.awayEntryId !== null && nextMatch.awayEntryId !== winnerEntryId) {
-              throw new Exception("La place à l'extérieur est déjà occupée", { status: 409 })
-            }
-
-            nextMatch.awayEntryId = winnerEntryId
-          }
-
-          // Enregistrer la qualification
-          nextMatch.useTransaction(trx)
-          await nextMatch.save()
-        }
-
-        // Calculer les points des pronostics
         const predictions = await Prediction.query({ client: trx }).where('match_id', match.id)
-
         for (const prediction of predictions) {
-          prediction.pointsEarned = PredictionScoringService.calculatePoints(
-            prediction.predictedHomeScore,
-            prediction.predictedAwayScore,
-            homeScore!,
-            awayScore!
-          )
-
-          prediction.useTransaction(trx)
+          prediction.pointsEarned = action ? 0 : PredictionScoringService.calculatePoints(
+            prediction.predictedHomeScore, prediction.predictedAwayScore, match.homeScore!, match.awayScore!)
           await prediction.save()
         }
       }
-
+      await match.save()
+      if (match.status === 'completed') {
+        const remaining = await Match.query({ client: trx }).where('tournament_id', tournament.id)
+          .where((q) => q.whereNot('status', 'completed').orWhereNull('status')).first()
+        if (!remaining) { tournament.status = 'completed'; await tournament.save() }
+        else if (tournament.status !== 'ongoing') { tournament.status = 'ongoing'; await tournament.save() }
+      }
       return match
     })
-
     return response.ok(updatedMatch)
+  }
+
+  // Bracket à élimination directe, avec exemptions au premier tour si nécessaire.
+  async generateBracket({ params, response }: HttpContext) {
+    await db.transaction(async (trx) => {
+      const tournament = await Tournament.query({ client: trx }).where('id', params.tournament_id).forUpdate().firstOrFail()
+      if (tournament.status !== 'open') throw new Exception('Le tournoi doit être ouvert', { status: 409 })
+      if (await Match.query({ client: trx }).where('tournament_id', tournament.id).first()) {
+        throw new Exception('Le bracket existe déjà', { status: 409 })
+      }
+      const entries = await TournamentEntry.query({ client: trx }).where('tournament_id', tournament.id)
+        .where('status', 'accepted').orderBy('registered_at', 'asc').orderBy('id', 'asc')
+      if (entries.length < 2) throw new Exception('Acceptez au moins deux équipes', { status: 409 })
+      if (await TournamentEntry.query({ client: trx }).where('tournament_id', tournament.id).where('status', 'pending').first()) {
+        throw new Exception('Traitez toutes les inscriptions en attente avant de générer le bracket', { status: 409 })
+      }
+      const size = 2 ** Math.ceil(Math.log2(entries.length))
+      const rounds = Math.log2(size)
+      let next: Match[] = []
+      for (let round = rounds; round >= 1; round--) {
+        const current: Match[] = []
+        for (let i = 0; i < size / 2 ** round; i++) {
+          const target = next[Math.floor(i / 2)]
+          const slot = i % 2 === 0 ? 'home' : 'away'
+          const home = round === 1 ? entries[i] : undefined
+          const away = round === 1 ? entries[size - 1 - i] : undefined
+          if (round === 1 && home && !away && target) {
+            if (slot === 'home') target.homeEntryId = home.id
+            else target.awayEntryId = home.id
+            await target.save()
+            continue
+          }
+          const match = await Match.create({ tournamentId: tournament.id, roundNumber: round,
+            homeEntryId: home?.id ?? null, awayEntryId: away?.id ?? null, status: 'scheduled',
+            scheduledAt: round === 1 ? tournament.startsAt : null,
+            nextMatchId: target?.id ?? null, nextMatchSlot: target ? slot : null }, { client: trx })
+          current.push(match)
+        }
+        next = current
+      }
+      tournament.status = 'ongoing'
+      await tournament.save()
+    })
+    return response.created({ message: 'Bracket généré' })
+  }
+
+  // Répare les anciens brackets non reliés, uniquement avant les résultats.
+  async linkBracket({ params, response }: HttpContext) {
+    await db.transaction(async (trx) => {
+      const tournament = await Tournament.query({ client: trx }).where('id', params.tournament_id).forUpdate().firstOrFail()
+      const matches = await Match.query({ client: trx }).where('tournament_id', tournament.id)
+        .orderBy('round_number').orderBy('id').forUpdate()
+      if (matches.length < 2 || matches.some(m => m.status !== 'scheduled' || m.nextMatchId != null)) {
+        throw new Exception('Seul un bracket non relié et non commencé peut être réparé', { status: 409 })
+      }
+      const rounds = [...new Set(matches.map(m => m.roundNumber))]
+      if (matches.filter(m => m.roundNumber === rounds.at(-1)).length !== 1) {
+        throw new Exception('Le dernier tour doit contenir une finale', { status: 409 })
+      }
+      for (let i = 0; i < rounds.length - 1; i++) {
+        const source = matches.filter(m => m.roundNumber === rounds[i])
+        const targets = matches.filter(m => m.roundNumber === rounds[i + 1])
+        if (source.length !== targets.length * 2) throw new Exception('Structure de bracket incompatible', { status: 409 })
+        for (const [index, match] of source.entries()) {
+          const target = targets[Math.floor(index / 2)]!
+          match.nextMatchId = target.id
+          match.nextMatchSlot = index % 2 === 0 ? 'home' : 'away'
+          await match.save()
+        }
+        for (const target of targets) {
+          target.homeEntryId = null; target.awayEntryId = null
+          await target.save()
+          // Les pronostics sur des participants provisoires ne sont plus valides.
+          await trx.from('predictions').where('match_id', target.id).delete()
+        }
+      }
+      tournament.status = 'ongoing'; await tournament.save()
+    })
+    return response.ok({ message: 'Bracket relié' })
   }
 
   /**

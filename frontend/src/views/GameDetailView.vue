@@ -37,8 +37,8 @@ function availableTeams(tournamentId: number) {
   return captainTeams.value.filter(team => !isRegistered(tournamentId, team.id))
 }
 
-function teamHasJoined(tournamentId: number) {
-  return captainTeams.value.some(team => isRegistered(tournamentId, team.id))
+function myEntries(tournamentId: number) {
+  return (entriesByTournament.value[tournamentId] ?? []).filter(e => captainTeams.value.some(t => t.id === e.teamId))
 }
 
 function statusLabel(status?: string | null) {
@@ -50,7 +50,7 @@ function statusLabel(status?: string | null) {
 
 function canRegister(t: Tournament) {
   // The API must independently enforce registration deadlines, capacity and eligibility.
-  return !['completed', 'cancelled', 'ongoing', 'in_progress'].includes(t.status ?? '')
+  return t.status === 'open' && (!t.registrationDeadline || new Date(t.registrationDeadline).getTime() >= Date.now())
 }
 
 async function loadGame(id: number) {
@@ -95,17 +95,17 @@ async function submitRegistration(tournament: Tournament) {
   try {
     await registerTeam(tournament.id, teamId)
     entriesByTournament.value[tournament.id] = await listTournamentEntries(tournament.id)
-    registrationSuccess.value[tournament.id] = 'Ton équipe est inscrite au tournoi !'
+    registrationSuccess.value[tournament.id] = 'Inscription envoyée. En attente de validation par un administrateur.'
     delete selectedTeams.value[tournament.id]
   } catch (err: unknown) {
     const apiMessage = (err as { response?: { data?: { message?: string } } })?.response?.data?.message
-    registrationErrors.value[tournament.id] = apiMessage ?? "L'inscription a échoué. Vérifie les conditions du tournoi."
+    registrationErrors.value[tournament.id] = apiMessage ?? (err instanceof Error ? err.message : "L'inscription a échoué. Vérifie les conditions du tournoi.")
   } finally {
     registering.value[tournament.id] = false
   }
 }
 
-watch(() => route.params.id, id => {
+watch(() => [route.params.id, currentUserId.value] as const, ([id]) => {
   const gameId = Number(id)
   if (Number.isInteger(gameId) && gameId > 0) void loadGame(gameId)
   else {
@@ -154,7 +154,7 @@ watch(() => route.params.id, id => {
             <div>
               <h3 class="text-xl font-bold">{{ tournament.name }}</h3>
               <p class="mt-2 text-sm text-[#A7A7BA]">
-                {{ (entriesByTournament[tournament.id] ?? []).length }} équipe(s) inscrite(s)
+                {{ (entriesByTournament[tournament.id] ?? []).filter(e => e.status === 'accepted').length }} équipe(s) inscrite(s)
                 <template v-if="tournament.maxTeams"> · {{ tournament.maxTeams }} places max.</template>
               </p>
             </div>
@@ -168,7 +168,7 @@ watch(() => route.params.id, id => {
           </RouterLink>
 
           <div class="border-t border-[#2A2A38] pt-5">
-            <p v-if="teamHasJoined(tournament.id)" class="mb-3 text-sm font-semibold text-emerald-300">Une de tes équipes est déjà inscrite.</p>
+            <p v-for="entry in myEntries(tournament.id)" :key="entry.id" class="mb-3 text-sm font-semibold" :class="entry.status === 'accepted' ? 'text-success' : entry.status === 'refused' ? 'text-danger' : 'text-warning'">{{ entry.team?.name ?? captainTeams.find(t => t.id === entry.teamId)?.name }} : {{ entry.status === 'accepted' ? 'Inscription acceptée' : entry.status === 'refused' ? 'Inscription refusée' : 'Inscription en attente' }}</p>
 
             <p v-if="!isLoggedIn" class="text-sm text-[#A7A7BA]">
               <RouterLink to="/login" class="font-semibold text-[#B6A4FF] hover:underline">Connecte-toi</RouterLink>
@@ -176,7 +176,7 @@ watch(() => route.params.id, id => {
             </p>
             <p v-else-if="!canRegister(tournament)" class="text-sm text-[#A7A7BA]">Les inscriptions sont fermées pour ce tournoi.</p>
             <p v-else-if="captainTeams.length === 0" class="text-sm text-[#A7A7BA]">Crée d'abord une équipe pour participer.</p>
-            <p v-else-if="availableTeams(tournament.id).length === 0" class="text-sm text-[#A7A7BA]">Toutes tes équipes sont déjà inscrites.</p>
+            <p v-else-if="availableTeams(tournament.id).length === 0" class="text-sm text-[#A7A7BA]">Toutes tes équipes ont déjà envoyé une demande.</p>
 
             <form v-else class="flex flex-col gap-3 sm:flex-row" @submit.prevent="submitRegistration(tournament)">
               <label class="sr-only" :for="`team-${tournament.id}`">Choisir mon équipe</label>

@@ -94,6 +94,7 @@ export default class TournamentEntriesController {
       const countResult = await trx
         .from('tournament_entries')
         .where('tournament_id', tournament.id)
+        .where('status', 'accepted')
         .count('* as total')
         .first()
 
@@ -110,6 +111,7 @@ export default class TournamentEntriesController {
         {
           tournamentId: tournament.id,
           teamId: team.id,
+          status: 'pending',
           registeredAt: DateTime.now(),
         },
         { client: trx }
@@ -132,22 +134,48 @@ export default class TournamentEntriesController {
       })
     }
 
-    const entry = await TournamentEntry.query()
-      .where('tournament_id', params.tournamentId)
-      .where('team_id', team.id)
-      .firstOrFail()
-
-    const tournament = await Tournament.findOrFail(params.tournamentId)
-
-    // On autorise l'annulation uniquement pendant les inscriptions
-    if (tournament.status !== 'open') {
-      return response.conflict({
-        message: "Les inscriptions de ce tournoi sont fermées",
-      })
-    }
-
-    await entry.delete()
-
+    await db.transaction(async (trx) => {
+      const tournament = await Tournament.query({ client: trx })
+        .where('id', params.tournamentId).forUpdate().firstOrFail()
+      if (tournament.status !== 'open') {
+        throw new Exception('Les inscriptions sont fermées', { status: 409 })
+      }
+      const entry = await TournamentEntry.query({ client: trx })
+        .where('tournament_id', tournament.id).where('team_id', team.id).firstOrFail()
+      const used = await trx.from('matches').where((q) => {
+        q.where('home_entry_id', entry.id).orWhere('away_entry_id', entry.id)
+      }).first()
+      if (used) throw new Exception('Cette équipe est déjà dans le bracket', { status: 409 })
+      await entry.delete()
+    })
     return response.noContent()
+  }
+
+  async review({ params, request, response }: HttpContext) {
+    const status = request.input('status')
+    if (status !== 'accepted' && status !== 'refused') {
+      return response.badRequest({ message: 'Décision invalide' })
+    }
+    const entry = await db.transaction(async (trx) => {
+      const tournament = await Tournament.query({ client: trx })
+        .where('id', params.tournamentId).forUpdate().firstOrFail()
+      if (tournament.status !== 'open') {
+        throw new Exception('Les inscriptions sont fermées', { status: 409 })
+      }
+      const entry = await TournamentEntry.query({ client: trx })
+        .where('tournament_id', tournament.id).where('id', params.id).forUpdate().firstOrFail()
+      if (entry.status !== 'pending') throw new Exception('Inscription déjà traitée', { status: 409 })
+      if (status === 'accepted') {
+        const count = await trx.from('tournament_entries').where('tournament_id', tournament.id)
+          .where('status', 'accepted').count('* as total').first()
+        if (Number(count?.total ?? 0) >= tournament.maxTeams) {
+          throw new Exception('Ce tournoi est complet', { status: 409 })
+        }
+      }
+      entry.status = status
+      await entry.save()
+      return entry
+    })
+    return response.ok(entry)
   }
 }

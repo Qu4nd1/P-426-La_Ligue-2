@@ -28,6 +28,9 @@ export type ScannedRoutes = {
     'tournaments.matches.show': { paramsTuple: [ParamValue,ParamValue]; params: {'tournament_id': ParamValue,'id': ParamValue} }
     'tournaments.matches.update': { paramsTuple: [ParamValue,ParamValue]; params: {'tournament_id': ParamValue,'id': ParamValue} }
     'tournaments.matches.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'tournament_id': ParamValue,'id': ParamValue} }
+    'tournaments_entries.review': { paramsTuple: [ParamValue,ParamValue]; params: {'tournamentId': ParamValue,'id': ParamValue} }
+    'matches.generate_bracket': { paramsTuple: [ParamValue]; params: {'tournament_id': ParamValue} }
+    'matches.link_bracket': { paramsTuple: [ParamValue]; params: {'tournament_id': ParamValue} }
     'matches.predictions.index': { paramsTuple: [ParamValue]; params: {'match_id': ParamValue} }
     'matches.predictions.store': { paramsTuple: [ParamValue]; params: {'match_id': ParamValue} }
     'matches.predictions.show': { paramsTuple: [ParamValue,ParamValue]; params: {'match_id': ParamValue,'id': ParamValue} }
@@ -95,6 +98,8 @@ export type ScannedRoutes = {
     'teams.store': { paramsTuple?: []; params?: {} }
     'tournaments.store': { paramsTuple?: []; params?: {} }
     'tournaments.matches.store': { paramsTuple: [ParamValue]; params: {'tournament_id': ParamValue} }
+    'matches.generate_bracket': { paramsTuple: [ParamValue]; params: {'tournament_id': ParamValue} }
+    'matches.link_bracket': { paramsTuple: [ParamValue]; params: {'tournament_id': ParamValue} }
     'matches.predictions.store': { paramsTuple: [ParamValue]; params: {'match_id': ParamValue} }
     'team_members.store': { paramsTuple: [ParamValue]; params: {'teamId': ParamValue} }
     'tournaments_entries.store': { paramsTuple: [ParamValue,ParamValue]; params: {'tournamentId': ParamValue,'teamId': ParamValue} }
@@ -112,6 +117,7 @@ export type ScannedRoutes = {
     'teams.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tournaments.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tournaments.matches.update': { paramsTuple: [ParamValue,ParamValue]; params: {'tournament_id': ParamValue,'id': ParamValue} }
+    'tournaments_entries.review': { paramsTuple: [ParamValue,ParamValue]; params: {'tournamentId': ParamValue,'id': ParamValue} }
     'matches.predictions.update': { paramsTuple: [ParamValue,ParamValue]; params: {'match_id': ParamValue,'id': ParamValue} }
     'team_invitations.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'team_invitations.decline': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

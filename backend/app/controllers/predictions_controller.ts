@@ -47,6 +47,10 @@ export default class PredictionsController {
     const user = await auth.getUserOrFail()
     const match = await Match.findOrFail(params.match_id)
 
+    if (match.homeEntryId == null || match.awayEntryId == null) {
+      return response.conflict({ message: 'Les participants ne sont pas encore connus' })
+    }
+
     // Vérifier que le match accepte des pronostics
     if (match.status !== 'scheduled') {
       return response.conflict({

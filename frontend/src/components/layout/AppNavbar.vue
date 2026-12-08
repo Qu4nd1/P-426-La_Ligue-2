@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import TeamInvitationsBell from '@/components/TeamInvitationsBell.vue'
@@ -10,13 +10,14 @@ const router = useRouter()
 const menuOpen = ref(false)
 const logoutError = ref('')
 
-const links = [
+const links = computed(() => [
   { label: 'Accueil', to: '/' },
   { label: 'Tournois', to: '/tournaments' },
   { label: 'Jeux', to: '/games' },
   { label: 'Équipes', to: '/teams' },
   { label: 'Pronostics', to: '/predictions' },
-]
+  ...(auth.isAdmin ? [{ label: 'Administration', to: '/admin' }] : []),
+])
 
 function isActive(path: string) {
   return path === '/'

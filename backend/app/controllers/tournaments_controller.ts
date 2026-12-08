@@ -20,8 +20,11 @@ export default class TournamentsController {
    	const user = await auth.getUserOrFail()
 	 	await Game.findOrFail(payload.gameId)
 
-		await Tournament.create({...payload, organizerId: user.id})
-		return response.created()
+		if (payload.registrationDeadline.toMillis() > payload.startsAt.toMillis() || payload.startsAt.toMillis() >= payload.endsAt.toMillis()) {
+      return response.badRequest({ message: 'La clôture des inscriptions doit précéder le début, et la fin doit suivre le début.' })
+    }
+    const tournament = await Tournament.create({...payload, organizerId: user.id})
+    return response.created(tournament)
 	}
 
   /**

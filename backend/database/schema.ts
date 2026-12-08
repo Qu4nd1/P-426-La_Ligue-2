@@ -50,7 +50,7 @@ export class GameSchema extends BaseModel {
 }
 
 export class MatchSchema extends BaseModel {
-  static $columns = ['awayEntryId', 'awayScore', 'createdAt', 'homeEntryId', 'homeScore', 'id', 'nextMatchId', 'nextMatchSlot', 'roundNumber', 'scheduledAt', 'status', 'tournamentId', 'updatedAt'] as const
+  static $columns = ['awayEntryId', 'awayScore', 'createdAt', 'homeEntryId', 'homeScore', 'id', 'nextMatchId', 'nextMatchSlot', 'replayCount', 'resultType', 'roundNumber', 'scheduledAt', 'status', 'tournamentId', 'updatedAt'] as const
   $columns = MatchSchema.$columns
   @column()
   declare awayEntryId: number | null
@@ -68,6 +68,10 @@ export class MatchSchema extends BaseModel {
   declare nextMatchId: number | null
   @column()
   declare nextMatchSlot: string | null
+  @column()
+  declare replayCount: number
+  @column()
+  declare resultType: string | null
   @column()
   declare roundNumber: number
   @column.dateTime()

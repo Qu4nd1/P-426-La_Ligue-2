@@ -17,6 +17,7 @@ export interface Tournament {
   status?: string | null
   startDate?: string | null
   endDate?: string | null
+  registrationDeadline?: string | null
   maxTeams?: number | null
   tournamentEntries?: TournamentEntry[]
 }
@@ -33,6 +34,7 @@ export interface TournamentEntry {
   id: number
   tournamentId: number
   teamId: number
+  status?: string | null
   team?: Team
 }
 
@@ -100,8 +102,8 @@ export async function listTournamentEntries(tournamentId: number): Promise<Tourn
 
 export async function registerTeam(tournamentId: number, teamId: number): Promise<void> {
   await apiClient.post(
-    `/tournaments/${tournamentId}/entries`,
-    { teamId },
+    `/tournaments/${tournamentId}/entries/teams/${teamId}`,
+    {},
     {
       headers: {
         'X-Requires-Auth': 'true',

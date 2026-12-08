@@ -20,7 +20,7 @@ export default class extends BaseSeeder {
       )!.id
     }
 
-    await Match.createMany([
+    const matches = await Match.createMany([
       {
         tournamentId: valorant.id,
         homeEntryId: getEntry(valorant.id, 'PHM'),
@@ -39,8 +39,8 @@ export default class extends BaseSeeder {
       },
       {
         tournamentId: valorant.id,
-        homeEntryId: getEntry(valorant.id, 'PHM'),
-        awayEntryId: getEntry(valorant.id, 'SW'),
+        homeEntryId: null,
+        awayEntryId: null,
         roundNumber: 2,
         scheduledAt: DateTime.fromISO('2027-02-17T18:00:00'),
         status: 'scheduled',
@@ -54,5 +54,11 @@ export default class extends BaseSeeder {
         status: 'scheduled',
       },
     ])
+    matches[0].nextMatchId = matches[2].id
+    matches[0].nextMatchSlot = 'home'
+    matches[1].nextMatchId = matches[2].id
+    matches[1].nextMatchSlot = 'away'
+    await matches[0].save()
+    await matches[1].save()
   }
 }

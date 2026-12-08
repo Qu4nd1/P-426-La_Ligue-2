@@ -11,6 +11,7 @@ const route = useRoute()
 const tournament = ref<Tournament | null>(null)
 const matches = ref<TournamentMatch[]>([])
 const entries = ref<Entry[]>([])
+const acceptedEntries = computed(() => entries.value.filter(e => e.status === 'accepted'))
 const loading = ref(true)
 const error = ref('')
 const bracketError = ref('')
@@ -54,7 +55,11 @@ async function refreshBracket() {
   if (!Number.isInteger(id.value) || updatingBracket.value) return
   updatingBracket.value = true
   try {
-    matches.value = await getTournamentMatches(id.value)
+    const currentId = id.value
+    const [newMatches, newEntries] = await Promise.all([getTournamentMatches(currentId), getTournamentEntries(currentId)])
+    if (id.value !== currentId) return
+    matches.value = newMatches
+    entries.value = newEntries
     bracketError.value = ''
   } catch {
     bracketError.value = 'Impossible d’actualiser les matchs.'
@@ -112,7 +117,7 @@ onUnmounted(() => {
               </div>
               <div class="rounded-xl border border-border-custom bg-background/60 p-4">
                 <p class="text-xs text-text-muted">Équipes inscrites</p>
-                <p class="mt-2 text-sm font-semibold">{{ entries.length }} / {{ tournament.maxTeams }}</p>
+                <p class="mt-2 text-sm font-semibold">{{ acceptedEntries.length }} / {{ tournament.maxTeams }}</p>
               </div>
               <div class="rounded-xl border border-border-custom bg-background/60 p-4">
                 <p class="text-xs text-text-muted">Matchs créés</p>
@@ -131,22 +136,22 @@ onUnmounted(() => {
               {{ updatingBracket ? 'Actualisation…' : 'Actualiser le bracket' }}
             </button>
           </div>
-          <TournamentBracket :matches="matches" :entries="entries" />
+          <TournamentBracket :matches="matches" :entries="acceptedEntries" />
         </div>
 
         <section class="mt-10 rounded-3xl border border-border-custom bg-surface p-6 sm:p-8">
           <div class="mb-6 flex items-center justify-between gap-4">
             <div>
               <p class="text-xs font-bold tracking-[0.18em] text-primary uppercase">Participants</p>
-              <h2 class="mt-2 text-xl font-bold">Équipes inscrites</h2>
+              <h2 class="mt-2 text-xl font-bold">Inscriptions des équipes</h2>
             </div>
-            <span class="text-sm text-text-muted">{{ entries.length }} équipe(s)</span>
+            <span class="text-sm text-text-muted">{{ acceptedEntries.length }} équipe(s) acceptée(s)</span>
           </div>
           <p v-if="!entries.length" class="rounded-xl border border-dashed border-border-custom p-6 text-sm text-text-secondary">Aucune équipe à afficher pour le moment.</p>
           <div v-else class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <div v-for="entry in entries" :key="entry.id" class="flex items-center gap-3 rounded-xl border border-border-custom bg-background-secondary p-4">
               <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-xs font-bold text-primary">{{ (entry.team?.tag ?? 'LL').slice(0, 3).toUpperCase() }}</span>
-              <span class="min-w-0 truncate text-sm font-semibold">{{ entry.team?.name ?? `Équipe #${entry.teamId ?? entry.id}` }}</span>
+              <div class="min-w-0"><p class="truncate text-sm font-semibold">{{ entry.team?.name ?? `Équipe #${entry.teamId ?? entry.id}` }}</p><p class="mt-1 text-xs" :class="entry.status === 'accepted' ? 'text-success' : entry.status === 'refused' ? 'text-danger' : 'text-warning'">{{ entry.status === 'accepted' ? 'Acceptée' : entry.status === 'refused' ? 'Refusée' : 'En attente' }}</p></div>
             </div>
           </div>
         </section>

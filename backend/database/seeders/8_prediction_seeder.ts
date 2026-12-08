@@ -41,18 +41,6 @@ export default class extends BaseSeeder {
         predictedAwayScore: 2,
       },
       {
-        userId: getUser('nathan@example.com'),
-        matchId: matches[2].id,
-        predictedHomeScore: 2,
-        predictedAwayScore: 0,
-      },
-      {
-        userId: getUser('hugo@example.com'),
-        matchId: matches[2].id,
-        predictedHomeScore: 1,
-        predictedAwayScore: 2,
-      },
-      {
         userId: getUser('leo@example.com'),
         matchId: matches[3].id,
         predictedHomeScore: 3,

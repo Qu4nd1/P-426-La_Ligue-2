@@ -39,7 +39,7 @@ export default class TeamMembersController {
 		const user = await auth.getUserOrFail()
 		const team = await Team.findOrFail(params.teamId)
 		if (team.captainId === user.id){
-			return response.forbidden({message: "Vous ne pas quitter cette équipe en tant que capitaine"})
+			return response.forbidden({message: "Vous ne pouvez pas quitter cette équipe en tant que capitaine"})
 		}
 		const teamMember = await TeamMember.query().where('team_id', params.teamId).where('user_id', user.id).whereNull('left_at').firstOrFail()
 		teamMember.leftAt = DateTime.now()

@@ -1,11 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import GamesView from '@/views/GamesView.vue'
 import GameDetailView from '@/views/GameDetailView.vue'
+import { useAuthStore } from '@/stores/auth'
 import TeamsView from '@/views/TeamsView.vue'
-
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    { path: '/admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { adminOnly: true } },
     {
       path: '/',
       name: 'home',
@@ -62,6 +63,14 @@ const router = createRouter({
       component: () => import('@/views/ProfileView.vue'),
     },
   ],
+})
+
+router.beforeEach(async (to) => {
+  if (!to.meta.adminOnly) return true
+  const auth = useAuthStore()
+  if (!auth.isAuthenticated) return { name: 'login' }
+  try { await auth.loadProfile() } catch { return { name: 'home' } }
+  return auth.isAdmin ? true : { name: auth.isAuthenticated ? 'home' : 'login' }
 })
 
 export default router

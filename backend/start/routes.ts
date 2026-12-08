@@ -55,14 +55,19 @@ router
     router
       .resource('tournaments', controllers.Tournaments)
       .apiOnly()
-      .use(['store', 'update', 'destroy'], middleware.auth({ guards: ['api'] }))
-      .use(['store'], middleware.admin())
+      .use(['store', 'update', 'destroy'], [middleware.auth({ guards: ['api'] }), middleware.admin()])
 
     // MATCHS
     router
       .resource('tournaments.matches', controllers.Matches)
       .apiOnly()
-      .use(['store', 'update', 'destroy'], middleware.auth({ guards: ['api'] }))
+      .use(['store', 'update', 'destroy'], [middleware.auth({ guards: ['api'] }), middleware.admin()])
+
+    router.group(() => {
+      router.patch('tournaments/:tournamentId/entries/:id', [controllers.TournamentsEntries, 'review'])
+      router.post('tournaments/:tournament_id/bracket', [controllers.Matches, 'generateBracket'])
+      router.post('tournaments/:tournament_id/bracket/link', [controllers.Matches, 'linkBracket'])
+    }).use([middleware.auth({ guards: ['api'] }), middleware.admin()])
 
     // PRONOSTICS
     router
