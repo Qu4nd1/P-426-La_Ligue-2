@@ -1,11 +1,13 @@
-<script setup>
-import { RouterView } from "vue-router";
+<script setup lang="ts">
+import AppNavbar from './components/layout/AppNavbar.vue'
 </script>
 
 <template>
-  <main>
-    <RouterView />
-  </main>
-</template>
+  <div class="min-h-screen bg-background text-text-primary">
+    <AppNavbar />
 
-<style scoped></style>
+    <main>
+      <RouterView />
+    </main>
+  </div>
+</template>

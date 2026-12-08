@@ -50,20 +50,24 @@ export class GameSchema extends BaseModel {
 }
 
 export class MatchSchema extends BaseModel {
-  static $columns = ['awayEntryId', 'awayScore', 'createdAt', 'homeEntryId', 'homeScore', 'id', 'roundNumber', 'scheduledAt', 'status', 'tournamentId', 'updatedAt'] as const
+  static $columns = ['awayEntryId', 'awayScore', 'createdAt', 'homeEntryId', 'homeScore', 'id', 'nextMatchId', 'nextMatchSlot', 'roundNumber', 'scheduledAt', 'status', 'tournamentId', 'updatedAt'] as const
   $columns = MatchSchema.$columns
   @column()
-  declare awayEntryId: number
+  declare awayEntryId: number | null
   @column()
   declare awayScore: number | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
-  declare homeEntryId: number
+  declare homeEntryId: number | null
   @column()
   declare homeScore: number | null
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare nextMatchId: number | null
+  @column()
+  declare nextMatchSlot: string | null
   @column()
   declare roundNumber: number
   @column.dateTime()
@@ -91,6 +95,25 @@ export class PredictionSchema extends BaseModel {
   declare predictedAwayScore: number
   @column()
   declare predictedHomeScore: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
+export class TeamInvitationSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'invitedBy', 'status', 'teamId', 'updatedAt', 'userId'] as const
+  $columns = TeamInvitationSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare invitedBy: number
+  @column()
+  declare status: string
+  @column()
+  declare teamId: number
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()

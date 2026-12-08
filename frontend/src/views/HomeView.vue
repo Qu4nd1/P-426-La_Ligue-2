@@ -1,584 +1,172 @@
-<script setup>
-import { ref } from "vue";
-import Header from "../components/Header.vue";
-import Footer from "../components/Footer.vue";
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
 
-import { connectedUser } from "../stores/userStore";
-const equipe = ref("Équipe 1");
-const sprint = ref(1);
+// Contenu de présentation : à remplacer par les données de l'API AdonisJS.
+const highlights = [
+  { number: '01', title: 'Trouve ta compétition', description: 'Explore les tournois par jeu et découvre ceux qui accueillent encore des équipes.', icon: 'trophy' },
+  { number: '02', title: 'Fais équipe', description: 'Crée ton roster, rejoins d’autres joueurs et entre dans la compétition.', icon: 'users' },
+  { number: '03', title: 'Prédit les résultats', description: 'Pronostique les scores des matchs et grimpe dans le classement.', icon: 'target' },
+]
+
+const games = [
+  { name: 'VALORANT', label: 'Tir tactique', initials: 'V', style: 'from-rose-500/25 via-rose-950/20 to-transparent', tint: 'text-rose-300' },
+  { name: 'Counter-Strike 2', label: 'FPS compétitif', initials: 'CS', style: 'from-amber-500/25 via-amber-950/20 to-transparent', tint: 'text-amber-300' },
+  { name: 'Rocket League', label: 'Sport automobile', initials: 'RL', style: 'from-sky-500/25 via-sky-950/20 to-transparent', tint: 'text-sky-300' },
+]
 </script>
-<template>
-	<div class="home">
-		<Header />
 
-		<main>
-			<section class="hero">
-				<div class="hero-content">
-					<div class="badge">Sprint {{ sprint }} · {{ equipe }}</div>
-					<h2>
-						Entrez dans
-						<span>La Ligue</span>
-					</h2>
-					<p class="hero-description">
-						Participez à des tournois esport, soutenez vos équipes favorites et
-						tentez de grimper au sommet du classement grâce à vos pronostics.
-					</p>
-					<div class="hero-actions">
-						<RouterLink :to="{ name: 'login' }"
-							><button class="primary-button">
-								Rejoindre La Ligue
-								<span>→</span>
-							</button></RouterLink
-						>
-						<a href="#tournois" class="secondary-button"> Voir les tournois </a>
-					</div>
-					<div class="stats">
-						<div class="stat">
-							<strong>3</strong>
-							<span>Équipes</span>
-						</div>
-						<div class="separator"></div>
-						<div class="stat">
-							<strong>100%</strong>
-							<span>Esport</span>
-						</div>
-						<div class="separator"></div>
-						<div class="stat">
-							<strong>0 CHF</strong>
-							<span>Argent réel</span>
-						</div>
-					</div>
-				</div>
-				<div class="hero-visual">
-					<div class="glow"></div>
-					<div class="match-card">
-						<div class="match-header">
-							<div>
-								<span class="live"></span>
-								MATCH À VENIR
-							</div>
-							<span class="game">VALORANT</span>
-						</div>
-						<div class="teams">
-							<div class="team">
-								<div class="team-logo purple">N</div>
-								<span>NOVA</span>
-							</div>
-							<div class="versus">
-								<strong>VS</strong>
-								<span>20:30</span>
-							</div>
-							<div class="team">
-								<div class="team-logo cyan">V</div>
-								<span>VORTEX</span>
-							</div>
-						</div>
-						<div class="prediction">
-							<span>Votre pronostic</span>
-							<div class="prediction-buttons">
-								<button>NOVA</button>
-								<button>VORTEX</button>
-							</div>
-						</div>
-					</div>
-					<div class="ranking-card">
-						<div>
-							<span class="rank">#1</span>
-							<div>
-								<strong>Classement</strong>
-								<p>Grimpez dans la ligue</p>
-							</div>
-						</div>
-						<span class="arrow">↗</span>
-					</div>
-				</div>
-			</section>
-			<section id="tournois" class="features">
-				<div class="section-title">
-					<span>La Ligue</span>
-					<h2>Tournois</h2>
-					<article></article>
-				</div>
-			</section>
-		</main>
-		<Footer />
-	</div>
+<template>
+  <div class="overflow-hidden bg-background text-text-primary">
+    <!-- Hero -->
+    <section class="relative isolate border-b border-border-custom/70">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-48 left-1/2 size-[570px] -translate-x-1/2 rounded-full bg-primary/10 blur-[110px]"></div>
+        <div class="absolute right-[-160px] bottom-[-220px] size-[480px] rounded-full bg-primary-deep/10 blur-[100px]"></div>
+        <div class="absolute inset-0 opacity-30 [background-image:linear-gradient(to_right,#2A2A38_1px,transparent_1px),linear-gradient(to_bottom,#2A2A38_1px,transparent_1px)] [background-size:70px_70px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"></div>
+      </div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
+        <div class="max-w-2xl">
+          <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-xs font-semibold tracking-[0.12em] text-primary uppercase">
+            <span class="size-2 rounded-full bg-primary shadow-[0_0_12px_#9683EC]"></span>
+            La compétition commence ici
+          </div>
+          <h1 class="text-5xl leading-[1.07] font-black tracking-tight sm:text-6xl lg:text-[76px]">
+            Entre dans<br />
+            <span class="bg-linear-to-r from-primary-deep via-primary to-primary-hover bg-clip-text text-transparent">la légende.</span>
+          </h1>
+          <p class="mt-7 max-w-xl text-base leading-8 text-text-secondary sm:text-lg">
+            Tournois e-sport, équipes, brackets et pronostics. Une seule plateforme pour vivre chaque compétition à fond.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <RouterLink to="/tournaments" class="inline-flex items-center justify-center gap-3 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-background transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_12px_32px_#9683EC25]">
+              Explorer les tournois <span aria-hidden="true">↗</span>
+            </RouterLink>
+            <RouterLink to="/register" class="inline-flex items-center justify-center rounded-xl border border-border-custom bg-surface/80 px-6 py-3.5 text-sm font-semibold text-text-primary transition-colors hover:border-primary/60">
+              Rejoindre La Ligue
+            </RouterLink>
+          </div>
+          <p class="mt-7 text-xs text-text-muted">Crée ton équipe · Participe aux tournois · Fais tes pronostics</p>
+        </div>
+
+        <!-- Illustration HTML/CSS, sans fausses données en direct -->
+        <div class="relative mx-auto w-full max-w-xl" aria-label="Aperçu visuel des compétitions">
+          <div class="absolute -inset-5 rounded-[36px] bg-primary/8 blur-3xl"></div>
+          <div class="relative overflow-hidden rounded-3xl border border-primary/20 bg-[#151520] p-5 shadow-2xl shadow-black/40 sm:p-7">
+            <div class="flex items-center justify-between border-b border-border-custom pb-5">
+              <div class="flex items-center gap-2">
+                <span class="size-2 rounded-full bg-primary"></span>
+                <span class="text-xs font-bold tracking-[0.16em] text-text-secondary uppercase">Tournament preview</span>
+              </div>
+              <span class="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[10px] font-semibold text-primary">BRACKET</span>
+            </div>
+            <div class="pt-6">
+              <p class="mb-4 text-xs font-medium text-text-muted">APERÇU · ÉLIMINATION DIRECTE</p>
+              <div class="grid grid-cols-[1fr_28px_1fr] items-center gap-1 sm:gap-3">
+                <div class="space-y-3">
+                  <div class="rounded-xl border border-primary/40 bg-[#222034] p-3 sm:p-4">
+                    <div class="flex items-center justify-between gap-2 text-xs font-semibold sm:text-sm"><span>PHANTOM</span><span class="text-success">2</span></div>
+                    <div class="mt-3 flex items-center justify-between gap-2 text-xs text-text-muted"><span>NOVA</span><span>0</span></div>
+                  </div>
+                  <div class="rounded-xl border border-border-custom bg-[#1C1C2A] p-3 sm:p-4">
+                    <div class="flex items-center justify-between gap-2 text-xs font-semibold sm:text-sm"><span>TITAN</span><span class="text-success">3</span></div>
+                    <div class="mt-3 flex items-center justify-between gap-2 text-xs text-text-muted"><span>SHADOW</span><span>1</span></div>
+                  </div>
+                </div>
+                <div class="relative h-36" aria-hidden="true">
+                  <div class="absolute top-1/4 left-0 h-px w-3.5 bg-primary/60"></div>
+                  <div class="absolute bottom-1/4 left-0 h-px w-3.5 bg-primary/60"></div>
+                  <div class="absolute top-1/4 bottom-1/4 left-3.5 w-px bg-primary/60"></div>
+                  <div class="absolute top-1/2 left-3.5 h-px w-3.5 bg-primary/60"></div>
+                </div>
+                <div class="rounded-xl border border-primary/40 bg-primary/10 p-3 sm:p-4">
+                  <span class="text-[10px] font-bold tracking-widest text-primary uppercase">Finale</span>
+                  <div class="mt-4 flex items-center justify-between gap-2 text-xs font-semibold sm:text-sm"><span>PHANTOM</span><span>—</span></div>
+                  <div class="mt-3 flex items-center justify-between gap-2 text-xs font-semibold sm:text-sm"><span>TITAN</span><span>—</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-7 flex items-center justify-between border-t border-border-custom pt-4 text-xs text-text-muted">
+              <span>Suivez chaque étape du tournoi</span>
+              <span class="font-semibold text-primary">LA LIGUE</span>
+            </div>
+          </div>
+          <div class="absolute -right-3 -bottom-5 rounded-2xl border border-primary/20 bg-[#242137] px-5 py-3 shadow-xl sm:-right-6">
+            <p class="text-[10px] font-semibold tracking-widest text-text-muted uppercase">Victoire</p>
+            <p class="mt-1 text-sm font-bold text-primary">Prochain tour →</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <section class="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <div class="mb-10 max-w-2xl">
+        <p class="text-xs font-bold tracking-[0.2em] text-primary uppercase">Une plateforme, toutes tes compétitions</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Tout l'e-sport, au même endroit.</h2>
+        <p class="mt-4 leading-7 text-text-secondary">De la création de ton équipe jusqu'à la finale, La Ligue réunit chaque étape de la compétition.</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <div v-for="item in highlights" :key="item.number" class="group rounded-2xl border border-border-custom bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50">
+          <div class="mb-9 flex items-center justify-between">
+            <span class="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-xl text-primary">
+              <span v-if="item.icon === 'trophy'">◇</span>
+              <span v-else-if="item.icon === 'users'">◎</span>
+              <span v-else>⌖</span>
+            </span>
+            <span class="text-xs font-semibold text-text-muted">{{ item.number }} / 03</span>
+          </div>
+          <h3 class="text-lg font-bold">{{ item.title }}</h3>
+          <p class="mt-3 text-sm leading-7 text-text-secondary">{{ item.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jeux -->
+    <section class="border-y border-border-custom bg-background-secondary/70">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold tracking-[0.2em] text-primary uppercase">Les univers</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Trouve ton jeu.</h2>
+          </div>
+          <RouterLink to="/games" class="text-sm font-semibold text-primary transition-colors hover:text-primary-hover">Tous les jeux ↗</RouterLink>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <RouterLink v-for="game in games" :key="game.name" to="/games" class="group relative isolate flex min-h-56 flex-col justify-between overflow-hidden rounded-2xl border border-border-custom bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50">
+            <div class="absolute inset-0 -z-10 bg-linear-to-br" :class="game.style"></div>
+            <span class="text-xs font-medium text-text-secondary">{{ game.label }}</span>
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <p class="mb-2 text-5xl font-black tracking-tighter opacity-70" :class="game.tint">{{ game.initials }}</p>
+                <h3 class="text-lg font-bold">{{ game.name }}</h3>
+              </div>
+              <span class="flex size-9 items-center justify-center rounded-full border border-white/15 text-xl transition-colors group-hover:border-primary group-hover:text-primary" aria-hidden="true">↗</span>
+            </div>
+          </RouterLink>
+        </div>
+        <p class="mt-4 text-xs text-text-muted">Jeux présentés à titre d'exemple. Le catalogue sera chargé depuis l'API.</p>
+      </div>
+    </section>
+
+    <!-- Dernier CTA -->
+    <section class="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <div class="relative overflow-hidden rounded-3xl border border-primary/25 bg-surface px-6 py-12 text-center sm:px-12 sm:py-16">
+        <div class="pointer-events-none absolute inset-x-0 -top-40 mx-auto size-96 rounded-full bg-primary/15 blur-[100px]"></div>
+        <div class="relative">
+          <p class="text-xs font-bold tracking-[0.2em] text-primary uppercase">Prêt pour la suite ?</p>
+          <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">Ton prochain match commence ici.</h2>
+          <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-text-secondary sm:text-base">Crée ton compte, forme ton équipe et prends part aux prochaines compétitions.</p>
+          <RouterLink to="/register" class="mt-8 inline-flex rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-background transition-colors hover:bg-primary-hover">Rejoindre La Ligue ↗</RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-border-custom">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <span class="font-black tracking-[0.12em] text-text-secondary">LA LIGUE</span>
+        <span>Plateforme e-sport · Tournois · Équipes · Pronostics</span>
+      </div>
+    </footer>
+  </div>
 </template>
-<style scoped>
-@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap");
-.home {
-	min-height: 100vh;
-	background:
-		radial-gradient(
-			circle at 75% 30%,
-			rgba(34, 211, 238, 0.08),
-			transparent 30%
-		),
-		radial-gradient(
-			circle at 20% 10%,
-			rgba(99, 102, 241, 0.1),
-			transparent 30%
-		),
-		#080d18;
-	color: #f8fafc;
-	font-family: "Ubuntu";
-}
-/* NAVBAR */
-.navbar {
-	width: 100%;
-	max-width: 1200px;
-	margin: 0 auto;
-	padding: 24px 32px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-.brand {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-.logo {
-	width: 44px;
-	height: 44px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 12px;
-	background: linear-gradient(135deg, #22d3ee, #6366f1);
-	font-size: 22px;
-	font-weight: 800;
-}
-.logo.small {
-	width: 32px;
-	height: 32px;
-	font-size: 16px;
-	border-radius: 8px;
-}
-.brand h1 {
-	margin: 0;
-	font-size: 18px;
-}
-.brand span {
-	color: #64748b;
-	font-size: 11px;
-	text-transform: uppercase;
-	letter-spacing: 1.5px;
-}
-nav {
-	display: flex;
-	align-items: center;
-	gap: 32px;
-}
-nav a {
-	color: #94a3b8;
-	text-decoration: none;
-	font-size: 14px;
-	transition: 0.2s;
-}
-nav a:hover {
-	color: white;
-}
-.login-button {
-	padding: 10px 20px;
-	border: 1px solid #334155;
-	border-radius: 10px;
-	background: rgba(255, 255, 255, 0.04);
-	color: white;
-	cursor: pointer;
-	transition: 0.2s;
-}
-.login-button:hover {
-	background: white;
-	color: #080d18;
-}
-/* HERO */
-.hero {
-	max-width: 1200px;
-	min-height: 650px;
-	margin: 0 auto;
-	padding: 90px 32px 120px;
-	display: grid;
-	grid-template-columns: 1.1fr 0.9fr;
-	align-items: center;
-	gap: 80px;
-}
-.badge {
-	display: inline-flex;
-	padding: 7px 14px;
-	border: 1px solid rgba(34, 211, 238, 0.2);
-	border-radius: 50px;
-	background: rgba(34, 211, 238, 0.07);
-	color: #22d3ee;
-	font-size: 12px;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-}
-.hero h2 {
-	max-width: 650px;
-	margin: 24px 0;
-	font-size: clamp(55px, 7vw, 90px);
-	line-height: 1.12;
-	letter-spacing: -4px;
-}
-.hero h2 span {
-	display: block;
-	background: linear-gradient(90deg, #22d3ee, #818cf8);
-	background-clip: text;
-	-webkit-background-clip: text;
-	color: transparent;
-}
-.hero-description {
-	max-width: 550px;
-	margin-bottom: 35px;
-	color: #94a3b8;
-	font-size: 17px;
-	line-height: 1.7;
-}
-.hero-actions {
-	display: flex;
-	gap: 15px;
-}
-.primary-button,
-.secondary-button {
-	min-height: 48px;
-	padding: 0 24px;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 10px;
-	font-size: 14px;
-	font-weight: 600;
-	cursor: pointer;
-	text-decoration: none;
-	transition: 0.25s;
-}
-.primary-button {
-	gap: 25px;
-	border: none;
-	background: #22d3ee;
-	color: #051018;
-}
-.primary-button:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 10px 30px rgba(34, 211, 238, 0.2);
-}
-.secondary-button {
-	border: 1px solid #334155;
-	color: #cbd5e1;
-	background: rgba(255, 255, 255, 0.02);
-}
-.secondary-button:hover {
-	border-color: #64748b;
-	color: white;
-}
-/* STATS */
-.stats {
-	margin-top: 65px;
-	display: flex;
-	align-items: center;
-	gap: 25px;
-}
-.stat {
-	display: flex;
-	flex-direction: column;
-}
-.stat strong {
-	font-size: 20px;
-}
-.stat span {
-	margin-top: 4px;
-	color: #64748b;
-	font-size: 12px;
-}
-.separator {
-	width: 1px;
-	height: 30px;
-	background: #1e293b;
-}
-/* HERO VISUAL */
-.hero-visual {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-}
-.glow {
-	position: absolute;
-	width: 400px;
-	height: 400px;
-	top: 0;
-	left: 30px;
-	background: #22d3ee;
-	border-radius: 50%;
-	filter: blur(180px);
-	opacity: 0.08;
-	pointer-events: none;
-}
-.match-card {
-	position: relative;
-	padding: 26px;
-	border: 1px solid #1e293b;
-	border-radius: 18px;
-	background: rgba(15, 23, 42, 0.8);
-	backdrop-filter: blur(12px);
-	box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
-}
-.match-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding-bottom: 22px;
-	border-bottom: 1px solid #1e293b;
-	color: #64748b;
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 1px;
-}
-.live {
-	display: inline-block;
-	width: 7px;
-	height: 7px;
-	margin-right: 8px;
-	border-radius: 50%;
-	background: #22d3ee;
-}
-.game {
-	color: #818cf8;
-}
-.teams {
-	padding: 38px 0;
-	display: grid;
-	grid-template-columns: 1fr auto 1fr;
-	align-items: center;
-}
-.team {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 12px;
-	font-size: 13px;
-	font-weight: 700;
-}
-.team-logo {
-	width: 68px;
-	height: 68px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 16px;
-	font-size: 28px;
-	font-weight: 800;
-}
-.purple {
-	background: rgba(99, 102, 241, 0.15);
-	color: #818cf8;
-}
-.cyan {
-	background: rgba(34, 211, 238, 0.15);
-	color: #22d3ee;
-}
-.versus {
-	padding: 0 20px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 5px;
-}
-.versus strong {
-	color: #475569;
-}
-.versus span {
-	color: #94a3b8;
-	font-size: 12px;
-}
-.prediction {
-	padding-top: 20px;
-	border-top: 1px solid #1e293b;
-}
-.prediction > span {
-	color: #64748b;
-	font-size: 11px;
-	font-weight: 600;
-}
-.prediction-buttons {
-	margin-top: 12px;
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 10px;
-}
-.prediction-buttons button {
-	padding: 11px;
-	border: 1px solid #263449;
-	border-radius: 8px;
-	background: #101827;
-	color: #94a3b8;
-	cursor: pointer;
-	transition: 0.2s;
-}
-.prediction-buttons button:hover {
-	border-color: #22d3ee;
-	color: #22d3ee;
-}
-/* RANKING */
-.ranking-card {
-	padding: 18px 20px;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	border: 1px solid #1e293b;
-	border-radius: 14px;
-	background: rgba(15, 23, 42, 0.6);
-}
-.ranking-card > div {
-	display: flex;
-	align-items: center;
-	gap: 16px;
-}
-.rank {
-	width: 42px;
-	height: 42px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border-radius: 10px;
-	background: rgba(34, 211, 238, 0.1);
-	color: #22d3ee;
-	font-weight: 700;
-}
-.ranking-card strong {
-	font-size: 13px;
-}
-.ranking-card p {
-	margin: 4px 0 0;
-	color: #64748b;
-	font-size: 11px;
-}
-.arrow {
-	color: #64748b;
-	font-size: 20px;
-}
-/* FEATURES */
-.features {
-	padding: 100px max(32px, calc((100% - 1136px) / 2));
-	border-top: 1px solid #111827;
-	background: #090f1c;
-}
-.section-title span {
-	color: #22d3ee;
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 2px;
-}
-.section-title h2 {
-	max-width: 500px;
-	margin: 12px 0 45px;
-	font-size: 36px;
-}
-.feature-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 18px;
-}
-.feature-card {
-	padding: 30px;
-	border: 1px solid #1e293b;
-	border-radius: 15px;
-	background: #0d1422;
-	transition: 0.25s;
-}
-.feature-card:hover {
-	transform: translateY(-5px);
-	border-color: #334155;
-}
-.feature-icon {
-	margin-bottom: 45px;
-	color: #22d3ee;
-	font-size: 12px;
-	font-weight: 700;
-}
-.feature-card h3 {
-	margin-bottom: 12px;
-	font-size: 18px;
-}
-.feature-card p {
-	margin: 0;
-	color: #64748b;
-	line-height: 1.7;
-	font-size: 14px;
-}
-/* FOOTER */
-footer {
-	max-width: 1200px;
-	margin: auto;
-	padding: 35px 32px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	color: #475569;
-	font-size: 12px;
-}
-.footer-brand {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	color: #94a3b8;
-}
-footer p {
-	margin: 0;
-}
-footer strong {
-	color: #94a3b8;
-}
-/* RESPONSIVE */
-@media (max-width: 900px) {
-	nav a {
-		display: none;
-	}
-	.hero {
-		grid-template-columns: 1fr;
-		padding-top: 60px;
-		gap: 70px;
-	}
-	.hero h2 {
-		font-size: 65px;
-	}
-	.hero-visual {
-		max-width: 600px;
-	}
-	.feature-grid {
-		grid-template-columns: 1fr;
-	}
-}
-@media (max-width: 600px) {
-	.navbar {
-		padding: 20px;
-	}
-	.brand span {
-		display: none;
-	}
-	.hero {
-		padding: 50px 20px 80px;
-	}
-	.hero h2 {
-		font-size: 50px;
-		letter-spacing: -3px;
-	}
-	.hero-actions {
-		flex-direction: column;
-	}
-	.stats {
-		gap: 15px;
-	}
-	.features {
-		padding: 70px 20px;
-	}
-	footer {
-		padding: 30px 20px;
-		flex-direction: column;
-		gap: 15px;
-		text-align: center;
-	}
-}
-</style>

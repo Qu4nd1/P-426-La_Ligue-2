@@ -11,7 +11,7 @@ import Prediction from './prediction.ts'
 import TeamMember from './team_member.ts'
 
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
-  static accessTokens = DbAccessTokensProvider.forModel(User)
+  static accessTokens = DbAccessTokensProvider.forModel(User, { expiresIn: '7 days' })
   declare currentAccessToken?: AccessToken
 
   get initials() {

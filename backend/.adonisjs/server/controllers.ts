@@ -5,6 +5,14 @@
 
 export const controllers = {
   AccessTokens: () => import('#controllers/access_tokens_controller'),
+  Games: () => import('#controllers/games_controller'),
+  Matches: () => import('#controllers/matches_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
+  Predictions: () => import('#controllers/predictions_controller'),
   Profile: () => import('#controllers/profile_controller'),
+  TeamInvitations: () => import('#controllers/team_invitations_controller'),
+  TeamMembers: () => import('#controllers/team_members_controller'),
+  Teams: () => import('#controllers/teams_controller'),
+  Tournaments: () => import('#controllers/tournaments_controller'),
+  TournamentsEntries: () => import('#controllers/tournaments_entries_controller'),
 }

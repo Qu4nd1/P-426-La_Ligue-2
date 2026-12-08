@@ -1,0 +1,8 @@
+name: Esports
+variables:
+  - name: baseURL
+    value: http://localhost:3333
+  - name: token
+    value: oat_MQ.MnpGWEVFOHRjYTc4V0hEQXJjb3F4RGhUSlRDd2ZkQVkxWVlQODBxTzEzMjEzNzU1MjI
+  - name: token2
+    value: oat_Mg.bl9naUt0V1NOVnJDclh1NFpRU3lhYmd4RzlRVDNaeEEtU293eG5uRDM1MjUwMzAxNjk

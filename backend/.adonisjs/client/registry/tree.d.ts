@@ -18,4 +18,62 @@ export interface ApiDefinition {
       destroy: typeof routes['profile.access_tokens.destroy']
     }
   }
+  games: {
+    index: typeof routes['games.index']
+    store: typeof routes['games.store']
+    show: typeof routes['games.show']
+    update: typeof routes['games.update']
+    destroy: typeof routes['games.destroy']
+  }
+  teams: {
+    index: typeof routes['teams.index']
+    store: typeof routes['teams.store']
+    show: typeof routes['teams.show']
+    update: typeof routes['teams.update']
+    destroy: typeof routes['teams.destroy']
+  }
+  tournaments: {
+    index: typeof routes['tournaments.index']
+    store: typeof routes['tournaments.store']
+    show: typeof routes['tournaments.show']
+    update: typeof routes['tournaments.update']
+    destroy: typeof routes['tournaments.destroy']
+    matches: {
+      index: typeof routes['tournaments.matches.index']
+      store: typeof routes['tournaments.matches.store']
+      show: typeof routes['tournaments.matches.show']
+      update: typeof routes['tournaments.matches.update']
+      destroy: typeof routes['tournaments.matches.destroy']
+    }
+  }
+  matches: {
+    predictions: {
+      index: typeof routes['matches.predictions.index']
+      store: typeof routes['matches.predictions.store']
+      show: typeof routes['matches.predictions.show']
+      update: typeof routes['matches.predictions.update']
+      destroy: typeof routes['matches.predictions.destroy']
+    }
+  }
+  teamMembers: {
+    index: typeof routes['team_members.index']
+    show: typeof routes['team_members.show']
+    store: typeof routes['team_members.store']
+    leave: typeof routes['team_members.leave']
+    destroy: typeof routes['team_members.destroy']
+  }
+  tournamentsEntries: {
+    index: typeof routes['tournaments_entries.index']
+    show: typeof routes['tournaments_entries.show']
+    store: typeof routes['tournaments_entries.store']
+    destroy: typeof routes['tournaments_entries.destroy']
+  }
+  teamInvitations: {
+    store: typeof routes['team_invitations.store']
+    index: typeof routes['team_invitations.index']
+    destroy: typeof routes['team_invitations.destroy']
+    received: typeof routes['team_invitations.received']
+    accept: typeof routes['team_invitations.accept']
+    decline: typeof routes['team_invitations.decline']
+  }
 }
