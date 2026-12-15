@@ -15,6 +15,7 @@ const links = computed(() => [
   { label: 'Tournois', to: '/tournaments' },
   { label: 'Jeux', to: '/games' },
   { label: 'Équipes', to: '/teams' },
+  { label: 'Classements', to: '/rankings' },
   { label: 'Pronostics', to: '/predictions' },
   ...(auth.isAdmin ? [{ label: 'Administration', to: '/admin' }] : []),
 ])
@@ -76,7 +77,7 @@ watch(
         >
       </RouterLink>
 
-      <div class="hidden items-center gap-1 lg:flex">
+      <div class="hidden items-center gap-1 xl:flex">
         <RouterLink
           v-for="link in links"
           :key="link.to"
@@ -131,7 +132,7 @@ watch(
           <button
             type="button"
             @click="logout"
-            class="hidden rounded-xl border border-border-custom px-4 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:border-danger/50 hover:text-danger lg:inline-flex"
+            class="hidden rounded-xl border border-border-custom px-4 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:border-danger/50 hover:text-danger xl:inline-flex"
           >
             Déconnexion
           </button>
@@ -154,7 +155,7 @@ watch(
 
         <button
           type="button"
-          class="inline-flex size-10 items-center justify-center rounded-xl border border-border-custom text-text-primary transition-colors hover:border-primary/60 lg:hidden"
+          class="inline-flex size-10 items-center justify-center rounded-xl border border-border-custom text-text-primary transition-colors hover:border-primary/60 xl:hidden"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
           :aria-label="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
@@ -193,7 +194,7 @@ watch(
     <div
       v-if="menuOpen"
       id="mobile-menu"
-      class="border-t border-border-custom bg-background px-5 pb-5 pt-3 lg:hidden"
+      class="border-t border-border-custom bg-background px-5 pb-5 pt-3 xl:hidden"
     >
       <div class="mx-auto flex max-w-7xl flex-col gap-1">
         <RouterLink

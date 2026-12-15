@@ -11,6 +11,9 @@ import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
 import { controllers } from '#generated/controllers'
 
+const RankingsController = () => import('#controllers/rankings_controller')
+const PlayerMatchStatsController = () => import('#controllers/player_match_stats_controller')
+
 router.get('/', () => {
   return { hello: 'world' }
 })
@@ -69,6 +72,13 @@ router
       router.patch('tournaments/:tournamentId/entries/:id', [controllers.TournamentsEntries, 'review'])
       router.post('tournaments/:tournament_id/bracket', [controllers.Matches, 'generateBracket'])
       router.post('tournaments/:tournament_id/bracket/link', [controllers.Matches, 'linkBracket'])
+    }).use([middleware.auth({ guards: ['api'] }), middleware.admin()])
+
+    // CLASSEMENTS ET STATISTIQUES
+    router.get('rankings', [RankingsController, 'index'])
+    router.group(() => {
+      router.get('matches/:id/statistics', [PlayerMatchStatsController, 'show'])
+      router.put('matches/:id/statistics', [PlayerMatchStatsController, 'update'])
     }).use([middleware.auth({ guards: ['api'] }), middleware.admin()])
 
     // PRONOSTICS

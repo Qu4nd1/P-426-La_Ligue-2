@@ -372,6 +372,45 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['linkBracket']>>>
     }
   }
+  'rankings.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/rankings'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/rankings_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/rankings_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/rankings_controller').default['index']>>>
+    }
+  }
+  'player_match_stats.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/matches/:id/statistics'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/player_match_stats_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/player_match_stats_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/player_match_stats_controller').default['show']>>>
+    }
+  }
+  'player_match_stats.update': {
+    methods: ["PUT"]
+    pattern: '/api/v1/matches/:id/statistics'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/player_match_stat').playerMatchStatsValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/player_match_stat').playerMatchStatsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/player_match_stats_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/player_match_stats_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/player_match_stats_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'matches.predictions.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/matches/:match_id/predictions'
