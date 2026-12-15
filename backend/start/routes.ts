@@ -30,6 +30,7 @@ router
     router
       .group(() => {
         router.get('profile', [controllers.Profile, 'show'])
+        router.get('predictions', [controllers.Predictions, 'mine'])
         router.post('logout', [controllers.AccessTokens, 'destroy'])
       })
       .prefix('account')
