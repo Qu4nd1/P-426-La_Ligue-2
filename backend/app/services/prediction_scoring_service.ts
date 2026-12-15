@@ -1,3 +1,4 @@
+// Champs du match nécessaires au calcul (évite de dépendre du modèle complet).
 interface ScoredMatch {
   homeEntryId: number | null
   awayEntryId: number | null
@@ -6,6 +7,7 @@ interface ScoredMatch {
 }
 
 export default class PredictionScoringService {
+  // Points gagnés pour un bon pronostic (aucun point en cas d'erreur).
   static readonly CORRECT_WINNER_POINTS = 3
 
   /**
@@ -18,6 +20,7 @@ export default class PredictionScoringService {
     return homeScore > awayScore ? match.homeEntryId : match.awayEntryId
   }
 
+  // Bon vainqueur = CORRECT_WINNER_POINTS, sinon 0 (y compris sans vainqueur connu).
   static calculatePoints(
     predictedWinnerEntryId: number | null,
     actualWinnerEntryId: number | null

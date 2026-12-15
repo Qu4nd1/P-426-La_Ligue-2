@@ -12,6 +12,7 @@ export default class Prediction extends PredictionSchema {
   @belongsTo(() => Match)
   declare match: BelongsTo<typeof Match>
 
+  // Inscription (équipe) que le spectateur voit gagner le match.
   @belongsTo(() => TournamentEntry, { foreignKey: 'predictedWinnerEntryId' })
   declare predictedWinnerEntry: BelongsTo<typeof TournamentEntry>
 }

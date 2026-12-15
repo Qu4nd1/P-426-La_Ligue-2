@@ -14,6 +14,7 @@ const loading = ref(true)
 const error = ref('')
 const deletingId = ref<number | null>(null)
 
+// Statistiques : pronostics évalués, et parmi eux ceux qui ont rapporté des points.
 const settledCount = computed(() => predictions.value.filter(p => p.pointsEarned != null).length)
 const correctCount = computed(() => predictions.value.filter(p => (p.pointsEarned ?? 0) > 0).length)
 
@@ -31,6 +32,7 @@ async function load() {
   }
 }
 
+// Suppression après confirmation ; le total ne change pas (pronostic pas encore évalué).
 async function remove(prediction: Prediction) {
   if (!window.confirm('Supprimer ce pronostic ?')) return
   deletingId.value = prediction.id
@@ -49,6 +51,7 @@ function teamName(entry?: Entry | null) {
   return entry?.team?.name ?? 'À déterminer'
 }
 
+// Nom de l'équipe pronostiquée, retrouvée parmi les deux équipes du match.
 function pickedName(prediction: Prediction) {
   const match = prediction.match
   if (!match) return `Équipe #${prediction.predictedWinnerEntryId}`
@@ -57,6 +60,7 @@ function pickedName(prediction: Prediction) {
     : teamName(match.awayEntry)
 }
 
+// État affiché : Gagné / Perdu une fois évalué, sinon Modifiable ou En attente du résultat.
 function statusLabel(prediction: Prediction) {
   if (prediction.pointsEarned != null) {
     return prediction.pointsEarned > 0 ? 'Gagné' : 'Perdu'
@@ -114,6 +118,7 @@ onMounted(() => {
           <button type="button" class="ml-2 font-semibold underline" @click="load">Réessayer</button>
         </div>
 
+        <!-- Résumé : total de points et taux de réussite -->
         <section class="mt-8 grid gap-3 sm:grid-cols-3">
           <div class="rounded-2xl border border-primary/30 bg-primary/10 p-5">
             <p class="text-xs text-text-muted">Total de points</p>
@@ -134,6 +139,7 @@ onMounted(() => {
           <RouterLink to="/tournaments" class="ml-1 font-semibold text-primary hover:underline">Voir les tournois →</RouterLink>
         </div>
 
+        <!-- Liste des pronostics, du plus récent au plus ancien -->
         <ul v-else class="mt-8 space-y-3">
           <li v-for="prediction in predictions" :key="prediction.id"
             class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-custom bg-surface p-5">
@@ -153,6 +159,7 @@ onMounted(() => {
                 Mon vainqueur : <span class="font-semibold text-primary">{{ pickedName(prediction) }}</span>
               </p>
             </div>
+            <!-- Actions : modifier/supprimer seulement tant que le match n'a pas commencé -->
             <div class="flex items-center gap-3">
               <span class="rounded-full border px-3 py-1 text-xs font-semibold" :class="statusClass(prediction)">
                 {{ statusLabel(prediction) }}
