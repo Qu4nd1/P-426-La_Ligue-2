@@ -6,6 +6,54 @@ import {
   getTournament, getTournamentMatches, getTournamentEntries,
   type Tournament, type TournamentMatch, type Entry,
 } from '@/services/tournaments'
+import {
+  createPrediction, listMyPredictions, updatePrediction, type Prediction,
+} from '@/services/predictions'
+import { useAuthStore } from '@/stores/auth'
+
+const auth = useAuthStore()
+const predictions = ref(new Map<number, Prediction>())
+const pendingMatchId = ref<number | null>(null)
+const predictionMessage = ref('')
+const predictionError = ref('')
+let messageTimer: ReturnType<typeof setTimeout> | undefined
+
+async function loadPredictions() {
+  if (!auth.isAuthenticated) {
+    predictions.value = new Map()
+    return
+  }
+  try {
+    const { predictions: list } = await listMyPredictions()
+    predictions.value = new Map(list.map(p => [p.matchId, p]))
+  } catch {
+    // Le bracket reste consultable même si les pronostics ne chargent pas.
+  }
+}
+
+function flash(message: string) {
+  predictionMessage.value = message
+  if (messageTimer) clearTimeout(messageTimer)
+  messageTimer = setTimeout(() => { predictionMessage.value = '' }, 3000)
+}
+
+async function onPredict(match: TournamentMatch, entryId: number) {
+  predictionError.value = ''
+  pendingMatchId.value = match.id
+  try {
+    const existing = predictions.value.get(match.id)
+    const saved = existing
+      ? await updatePrediction(match.id, existing.id, entryId)
+      : await createPrediction(match.id, entryId)
+    predictions.value = new Map(predictions.value).set(match.id, { ...existing, ...saved })
+    flash(existing ? 'Pronostic modifié.' : 'Pronostic enregistré.')
+  } catch (err) {
+    predictionError.value = err instanceof Error ? err.message : 'Impossible d’enregistrer le pronostic.'
+    await loadPredictions()
+  } finally {
+    pendingMatchId.value = null
+  }
+}
 
 const route = useRoute()
 const tournament = ref<Tournament | null>(null)
@@ -58,7 +106,11 @@ async function refreshBracket() {
     const currentId = id.value
     const [newMatches, newEntries] = await Promise.all([getTournamentMatches(currentId), getTournamentEntries(currentId)])
     if (id.value !== currentId) return
+    // Un match pronostiqué a changé d'état : ses points ont pu être attribués.
+    const settled = newMatches.some(m => predictions.value.has(m.id) &&
+      matches.value.find(old => old.id === m.id)?.status !== m.status)
     matches.value = newMatches
+    if (settled) void loadPredictions()
     entries.value = newEntries
     bracketError.value = ''
   } catch {
@@ -78,12 +130,14 @@ function dateText(value?: string | null) {
 watch(id, load)
 onMounted(() => {
   load()
+  void loadPredictions()
   refreshTimer = setInterval(() => {
     if (!document.hidden) void refreshBracket()
   }, 2000)
 })
 onUnmounted(() => {
   if (refreshTimer) clearInterval(refreshTimer)
+  if (messageTimer) clearTimeout(messageTimer)
 })
 </script>
 
@@ -136,7 +190,22 @@ onUnmounted(() => {
               {{ updatingBracket ? 'Actualisation…' : 'Actualiser le bracket' }}
             </button>
           </div>
-          <TournamentBracket :matches="matches" :entries="acceptedEntries" />
+          <div class="mb-4 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm text-text-secondary">
+            <template v-if="auth.isAuthenticated">
+              <strong class="text-text-primary">Pronostics :</strong> clique sur l’équipe que tu vois gagner.
+              Tu peux changer d’avis jusqu’au début du match. Bon pronostic = 3 points.
+              <RouterLink to="/predictions" class="ml-1 font-semibold text-primary hover:underline">Mes pronostics →</RouterLink>
+            </template>
+            <template v-else>
+              <RouterLink to="/login" class="font-semibold text-primary hover:underline">Connecte-toi</RouterLink>
+              pour pronostiquer le vainqueur des matchs et gagner des points.
+            </template>
+          </div>
+          <div v-if="predictionError" role="alert" class="mb-4 rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-danger">{{ predictionError }}</div>
+          <div v-if="predictionMessage" role="status" class="mb-4 rounded-xl border border-success/30 bg-success/10 p-4 text-sm text-success">{{ predictionMessage }}</div>
+          <TournamentBracket :matches="matches" :entries="acceptedEntries"
+            :predictions="predictions" :can-predict="auth.isAuthenticated" :pending-match-id="pendingMatchId"
+            @predict="onPredict" />
         </div>
 
         <section class="mt-10 rounded-3xl border border-border-custom bg-surface p-6 sm:p-8">
