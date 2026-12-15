@@ -15,43 +15,17 @@ export default class extends BaseSeeder {
       throw new Error('Le seeder attend exactement 4 matchs')
     }
 
+    // Inscription à domicile / à l'extérieur du match n° index (vainqueur pronostiqué).
+    const home = (index: number) => matches[index].homeEntryId!
+    const away = (index: number) => matches[index].awayEntryId!
+
     await Prediction.createMany([
-      {
-        userId: getUser('alex@example.com'),
-        matchId: matches[0].id,
-        predictedHomeScore: 2,
-        predictedAwayScore: 1,
-      },
-      {
-        userId: getUser('sarah@example.com'),
-        matchId: matches[0].id,
-        predictedHomeScore: 2,
-        predictedAwayScore: 0,
-      },
-      {
-        userId: getUser('emma@example.com'),
-        matchId: matches[1].id,
-        predictedHomeScore: 1,
-        predictedAwayScore: 2,
-      },
-      {
-        userId: getUser('lucas@example.com'),
-        matchId: matches[1].id,
-        predictedHomeScore: 0,
-        predictedAwayScore: 2,
-      },
-      {
-        userId: getUser('leo@example.com'),
-        matchId: matches[3].id,
-        predictedHomeScore: 3,
-        predictedAwayScore: 2,
-      },
-      {
-        userId: getUser('chloe@example.com'),
-        matchId: matches[3].id,
-        predictedHomeScore: 2,
-        predictedAwayScore: 3,
-      },
+      { userId: getUser('alex@example.com'), matchId: matches[0].id, predictedWinnerEntryId: home(0) },
+      { userId: getUser('sarah@example.com'), matchId: matches[0].id, predictedWinnerEntryId: home(0) },
+      { userId: getUser('emma@example.com'), matchId: matches[1].id, predictedWinnerEntryId: away(1) },
+      { userId: getUser('lucas@example.com'), matchId: matches[1].id, predictedWinnerEntryId: away(1) },
+      { userId: getUser('leo@example.com'), matchId: matches[3].id, predictedWinnerEntryId: home(3) },
+      { userId: getUser('chloe@example.com'), matchId: matches[3].id, predictedWinnerEntryId: away(3) },
     ])
   }
 }

@@ -33,6 +33,8 @@ router
     router
       .group(() => {
         router.get('profile', [controllers.Profile, 'show'])
+        // Tous mes pronostics + mon total de points
+        router.get('predictions', [controllers.Predictions, 'mine'])
         router.post('logout', [controllers.AccessTokens, 'destroy'])
       })
       .prefix('account')

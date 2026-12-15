@@ -44,11 +44,11 @@ const router = createRouter({
     //   name: 'teams',
     //   component: () => import('@/views/TeamsView.vue'),
     // },
-    // {
-    //   path: '/predictions',
-    //   name: 'predictions',
-    //   component: () => import('@/views/PredictionsView.vue'),
-    // },
+    {
+      path: '/predictions',
+      name: 'predictions',
+      component: () => import('@/views/PredictionsView.vue'),
+    },
     {
       path: '/login',
       name: 'login',

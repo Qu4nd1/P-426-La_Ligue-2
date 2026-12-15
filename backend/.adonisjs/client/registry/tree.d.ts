@@ -14,6 +14,9 @@ export interface ApiDefinition {
     profile: {
       show: typeof routes['profile.profile.show']
     }
+    predictions: {
+      mine: typeof routes['profile.predictions.mine']
+    }
     accessTokens: {
       destroy: typeof routes['profile.access_tokens.destroy']
     }

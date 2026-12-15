@@ -1,11 +1,8 @@
 import vine from '@vinejs/vine'
 
+// Le spectateur choisit l'inscription (équipe) qu'il voit gagner le match.
 export const predictionValidator = vine.create({
-  predictedHomeScore: vine.number().min(0).withoutDecimals(),
-  predictedAwayScore: vine.number().min(0).withoutDecimals(),
+  predictedWinnerEntryId: vine.number().positive().withoutDecimals(),
 })
 
-export const updatePredictionValidator = vine.create({
-  predictedHomeScore: vine.number().min(0).withoutDecimals().optional(),
-  predictedAwayScore: vine.number().min(0).withoutDecimals().optional(),
-})
+export const updatePredictionValidator = predictionValidator

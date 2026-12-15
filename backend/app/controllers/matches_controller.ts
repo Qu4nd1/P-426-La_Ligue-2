@@ -158,7 +158,8 @@ export default class MatchesController {
         match.merge({ status: 'scheduled', homeScore: null, awayScore: null, resultType: null,
           replayCount: (match.replayCount ?? 0) + 1, scheduledAt: changes.scheduledAt ?? null })
         await match.save()
-        await trx.from('predictions').where('match_id', match.id).update({ points_earned: 0 })
+        // Les pronostics redeviennent « en attente » jusqu'au nouveau résultat.
+        await trx.from('predictions').where('match_id', match.id).update({ points_earned: null })
         return match
       }
       if (action === 'forfeit_home' || action === 'forfeit_away') {
@@ -184,10 +185,12 @@ export default class MatchesController {
           if (error instanceof BracketProgressionError) throw new Exception(error.message, { status: error.status })
           throw error
         }
+        // Attribution automatique des points dès la saisie du résultat (forfait compris).
+        const winnerEntryId = PredictionScoringService.winnerEntryId(match)
         const predictions = await Prediction.query({ client: trx }).where('match_id', match.id)
         for (const prediction of predictions) {
-          prediction.pointsEarned = action ? 0 : PredictionScoringService.calculatePoints(
-            prediction.predictedHomeScore, prediction.predictedAwayScore, match.homeScore!, match.awayScore!)
+          prediction.pointsEarned = PredictionScoringService.calculatePoints(
+            prediction.predictedWinnerEntryId, winnerEntryId)
           await prediction.save()
         }
       }

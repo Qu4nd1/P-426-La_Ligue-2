@@ -1,11 +1,53 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue'
 import type { Entry, TournamentMatch } from '@/services/tournaments'
+import { isPredictionOpen, type Prediction } from '@/services/predictions'
 
 const props = defineProps<{
   matches: TournamentMatch[]
   entries?: Entry[]
+  /** Pronostics de l'utilisateur connecté, indexés par id de match */
+  predictions?: Map<number, Prediction>
+  /** Affiche les équipes comme cliquables pour pronostiquer */
+  canPredict?: boolean
+  /** Match dont le pronostic est en cours d'envoi */
+  pendingMatchId?: number | null
 }>()
+
+const emit = defineEmits<{
+  predict: [match: TournamentMatch, entryId: number]
+}>()
+
+// Pronostic de l'utilisateur sur ce match, s'il en a fait un.
+function predictionFor(match: TournamentMatch): Prediction | undefined {
+  return props.predictions?.get(match.id)
+}
+
+// Équipes cliquables : connecté, match ouvert, et aucun envoi déjà en cours sur ce match.
+function canPick(match: TournamentMatch): boolean {
+  return Boolean(props.canPredict) && props.pendingMatchId !== match.id && isPredictionOpen(match)
+}
+
+// L'équipe de ce côté est-elle celle que l'utilisateur a pronostiquée ?
+function isPicked(match: TournamentMatch, side: Side): boolean {
+  const id = entryId(match, side)
+  return id != null && predictionFor(match)?.predictedWinnerEntryId === id
+}
+
+// Le parent enregistre le pronostic ; recliquer sur l'équipe déjà choisie ne fait rien.
+function pick(match: TournamentMatch, side: Side) {
+  const id = entryId(match, side)
+  if (id == null || !canPick(match) || isPicked(match, side)) return
+  emit('predict', match, id)
+}
+
+// Badge de l'en-tête : « Prono ✓ » en attente du résultat, puis les points gagnés.
+function pointsLabel(match: TournamentMatch): string | null {
+  const prediction = predictionFor(match)
+  if (!prediction) return null
+  if (prediction.pointsEarned == null) return 'Prono ✓'
+  return prediction.pointsEarned > 0 ? `+${prediction.pointsEarned} pts` : '0 pt'
+}
 
 const cardWidth = 256
 const cardHeight = 124
@@ -287,13 +329,28 @@ function formatRound(number: number, index: number, total: number): string {
             @mouseenter="hoveredId = card.match.id"
             @mouseleave="hoveredId = null">
             <div class="flex h-7 items-center justify-between border-b border-border-custom/70 px-3 text-[10px] text-text-muted">
-              <span>Match #{{ card.match.id }}</span>
+              <span class="flex items-center gap-2">
+                Match #{{ card.match.id }}
+                <!-- Badge du pronostic : vert si des points ont été gagnés -->
+                <span v-if="pointsLabel(card.match)" class="rounded-full px-1.5 py-px font-bold"
+                  :class="predictionFor(card.match)?.pointsEarned
+                    ? 'bg-success/15 text-success'
+                    : 'bg-primary/15 text-primary'">
+                  {{ pointsLabel(card.match) }}
+                </span>
+              </span>
               <span :class="card.match.status === 'completed' ? 'text-success' : 'text-text-muted'">
                 {{ card.match.resultType?.startsWith('forfeit') ? 'Forfait' : card.match.status === 'completed' ? 'Terminé' : ['live', 'ongoing'].includes(card.match.status) ? 'En cours' : card.match.status === 'scheduled' && card.match.replayCount ? 'À rejouer' : 'À venir' }}
               </span>
             </div>
-            <div class="flex h-[48px] items-center justify-between gap-2 border-b border-border-custom/50 px-3 transition-opacity"
-              :class="[isWinner(card.match, 'home') ? 'bg-primary/12' : '', isArriving(card.match.id, 'home') ? 'opacity-15' : '']">
+            <!-- Ligne d'équipe = bouton : un clic pronostique cette équipe gagnante.
+                 Désactivé (non cliquable) quand le match n'accepte plus de pronostic. -->
+            <button type="button" :disabled="!canPick(card.match)"
+              :title="canPick(card.match) ? 'Pronostiquer cette équipe gagnante' : undefined"
+              :aria-pressed="isPicked(card.match, 'home')"
+              class="flex h-[48px] w-full items-center justify-between gap-2 border-b border-border-custom/50 px-3 text-left transition enabled:cursor-pointer enabled:hover:bg-primary/8"
+              :class="[isWinner(card.match, 'home') ? 'bg-primary/12' : '', isArriving(card.match.id, 'home') ? 'opacity-15' : '']"
+              @click="pick(card.match, 'home')">
               <div class="flex min-w-0 items-center gap-2">
                 <span class="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[10px] font-bold text-primary">
                   {{ (teamFor(card.match.homeEntry, card.match.homeEntryId)?.team?.tag || '•').slice(0, 2).toUpperCase() }}
@@ -303,13 +360,22 @@ function formatRound(number: number, index: number, total: number): string {
                   {{ labelFor(card.match.homeEntry, card.match.homeEntryId) }}
                 </span>
               </div>
-              <span class="shrink-0 text-sm font-bold tabular-nums"
-                :class="isWinner(card.match, 'home') ? 'text-primary' : 'text-text-secondary'">
-                {{ card.match.homeScore ?? '–' }}
+              <span class="flex shrink-0 items-center gap-2">
+                <!-- Repère de l'équipe choisie par l'utilisateur -->
+                <span v-if="isPicked(card.match, 'home')" title="Mon pronostic"
+                  class="rounded-md border border-primary/60 px-1 text-[9px] font-bold tracking-wide text-primary uppercase">Mon prono</span>
+                <span class="text-sm font-bold tabular-nums"
+                  :class="isWinner(card.match, 'home') ? 'text-primary' : 'text-text-secondary'">
+                  {{ card.match.homeScore ?? '–' }}
+                </span>
               </span>
-            </div>
-            <div class="flex h-[48px] items-center justify-between gap-2 px-3 transition-opacity"
-              :class="[isWinner(card.match, 'away') ? 'bg-primary/12' : '', isArriving(card.match.id, 'away') ? 'opacity-15' : '']">
+            </button>
+            <button type="button" :disabled="!canPick(card.match)"
+              :title="canPick(card.match) ? 'Pronostiquer cette équipe gagnante' : undefined"
+              :aria-pressed="isPicked(card.match, 'away')"
+              class="flex h-[48px] w-full items-center justify-between gap-2 px-3 text-left transition enabled:cursor-pointer enabled:hover:bg-primary/8"
+              :class="[isWinner(card.match, 'away') ? 'bg-primary/12' : '', isArriving(card.match.id, 'away') ? 'opacity-15' : '']"
+              @click="pick(card.match, 'away')">
               <div class="flex min-w-0 items-center gap-2">
                 <span class="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[10px] font-bold text-primary">
                   {{ (teamFor(card.match.awayEntry, card.match.awayEntryId)?.team?.tag || '•').slice(0, 2).toUpperCase() }}
@@ -319,11 +385,15 @@ function formatRound(number: number, index: number, total: number): string {
                   {{ labelFor(card.match.awayEntry, card.match.awayEntryId) }}
                 </span>
               </div>
-              <span class="shrink-0 text-sm font-bold tabular-nums"
-                :class="isWinner(card.match, 'away') ? 'text-primary' : 'text-text-secondary'">
-                {{ card.match.awayScore ?? '–' }}
+              <span class="flex shrink-0 items-center gap-2">
+                <span v-if="isPicked(card.match, 'away')" title="Mon pronostic"
+                  class="rounded-md border border-primary/60 px-1 text-[9px] font-bold tracking-wide text-primary uppercase">Mon prono</span>
+                <span class="text-sm font-bold tabular-nums"
+                  :class="isWinner(card.match, 'away') ? 'text-primary' : 'text-text-secondary'">
+                  {{ card.match.awayScore ?? '–' }}
+                </span>
               </span>
-            </div>
+            </button>
           </article>
         </template>
 

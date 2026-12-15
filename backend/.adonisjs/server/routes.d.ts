@@ -7,6 +7,7 @@ export type ScannedRoutes = {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
     'auth.access_tokens.store': { paramsTuple?: []; params?: {} }
     'profile.profile.show': { paramsTuple?: []; params?: {} }
+    'profile.predictions.mine': { paramsTuple?: []; params?: {} }
     'profile.access_tokens.destroy': { paramsTuple?: []; params?: {} }
     'games.index': { paramsTuple?: []; params?: {} }
     'games.store': { paramsTuple?: []; params?: {} }
@@ -57,6 +58,7 @@ export type ScannedRoutes = {
   }
   GET: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
+    'profile.predictions.mine': { paramsTuple?: []; params?: {} }
     'games.index': { paramsTuple?: []; params?: {} }
     'games.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'teams.index': { paramsTuple?: []; params?: {} }
@@ -78,6 +80,7 @@ export type ScannedRoutes = {
   }
   HEAD: {
     'profile.profile.show': { paramsTuple?: []; params?: {} }
+    'profile.predictions.mine': { paramsTuple?: []; params?: {} }
     'games.index': { paramsTuple?: []; params?: {} }
     'games.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'teams.index': { paramsTuple?: []; params?: {} }
