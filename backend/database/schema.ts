@@ -84,6 +84,33 @@ export class MatchSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class PlayerMatchStatSchema extends BaseModel {
+  static $columns = ['assists', 'createdAt', 'deaths', 'goals', 'id', 'kills', 'matchId', 'saves', 'teamId', 'updatedAt', 'userId'] as const
+  $columns = PlayerMatchStatSchema.$columns
+  @column()
+  declare assists: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare deaths: number
+  @column()
+  declare goals: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare kills: number
+  @column()
+  declare matchId: number
+  @column()
+  declare saves: number
+  @column()
+  declare teamId: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
 export class PredictionSchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'matchId', 'pointsEarned', 'predictedWinnerEntryId', 'updatedAt', 'userId'] as const
   $columns = PredictionSchema.$columns

@@ -12,5 +12,5 @@ export const updateMatchValidator = vine.create({
   homeScore: vine.number().min(0).withoutDecimals().optional(),
   awayScore: vine.number().min(0).withoutDecimals().optional(),
   status: vine.enum(['scheduled', 'ongoing', 'completed']).optional(),
-  action: vine.enum(['forfeit_home', 'forfeit_away', 'replay']).optional(),
+  action: vine.enum(['forfeit_home', 'forfeit_away', 'replay', 'correct_score']).optional(),
 })

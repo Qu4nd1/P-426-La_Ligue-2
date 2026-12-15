@@ -119,3 +119,50 @@ export async function connectBracketMatch(
     })
   })
 }
+
+export async function correctWinnerInTransaction(
+  trx: TransactionClientContract,
+  match: {
+    id: number; tournamentId: number; roundNumber: number
+    homeEntryId: number | null; awayEntryId: number | null
+    homeScore: number | null; awayScore: number | null
+    nextMatchId: number | null; nextMatchSlot: BracketSlot | null
+  },
+  homeScore: number,
+  awayScore: number
+): Promise<void> {
+  if (!Number.isInteger(homeScore) || !Number.isInteger(awayScore) ||
+      homeScore < 0 || awayScore < 0 || homeScore === awayScore) {
+    throw new BracketProgressionError('Deux scores valides et un vainqueur sont obligatoires.', 422)
+  }
+  if (match.homeEntryId == null || match.awayEntryId == null || match.homeEntryId === match.awayEntryId ||
+      match.homeScore == null || match.awayScore == null || match.homeScore === match.awayScore) {
+    throw new BracketProgressionError('Le résultat précédent ou les participants sont invalides.')
+  }
+  const previousWinner = match.homeScore > match.awayScore ? match.homeEntryId : match.awayEntryId
+  const winner = homeScore > awayScore ? match.homeEntryId : match.awayEntryId
+  if (winner === previousWinner) return
+
+  if (match.nextMatchId == null) {
+    const later = await trx.from('matches').where('tournament_id', match.tournamentId)
+      .where('round_number', '>', match.roundNumber).first()
+    if (later) throw new BracketProgressionError('Le bracket doit être relié avant de changer le vainqueur.')
+    return
+  }
+  const slot = match.nextMatchSlot
+  if (slot !== 'home' && slot !== 'away') throw new BracketProgressionError('Destination non configurée.')
+  const next = await trx.from('matches').where('id', match.nextMatchId).forUpdate().first() as MatchRow | undefined
+  if (!next || next.tournament_id !== match.tournamentId || next.round_number <= match.roundNumber) {
+    throw new BracketProgressionError('Liaison bracket invalide.')
+  }
+  if (next.status !== 'scheduled' || next.home_score != null || next.away_score != null) {
+    throw new BracketProgressionError('Impossible de changer le vainqueur : le match suivant a déjà commencé ou est terminé.')
+  }
+  const col = slot === 'home' ? 'home_entry_id' : 'away_entry_id'
+  const other = slot === 'home' ? 'away_entry_id' : 'home_entry_id'
+  if (next[col] !== previousWinner || next[other] === winner) {
+    throw new BracketProgressionError('Les participants du match suivant sont incohérents.')
+  }
+  await trx.from('matches').where('id', next.id).update({ [col]: winner })
+  await trx.from('predictions').where('match_id', next.id).delete()
+}
