@@ -12,12 +12,14 @@ import {
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
+// Mes pronostics indexés par id de match, pour un accès direct depuis le bracket.
 const predictions = ref(new Map<number, Prediction>())
 const pendingMatchId = ref<number | null>(null)
 const predictionMessage = ref('')
 const predictionError = ref('')
 let messageTimer: ReturnType<typeof setTimeout> | undefined
 
+// Charge mes pronostics (aucun si je ne suis pas connecté).
 async function loadPredictions() {
   if (!auth.isAuthenticated) {
     predictions.value = new Map()
@@ -31,24 +33,28 @@ async function loadPredictions() {
   }
 }
 
+// Message de confirmation affiché 3 secondes.
 function flash(message: string) {
   predictionMessage.value = message
   if (messageTimer) clearTimeout(messageTimer)
   messageTimer = setTimeout(() => { predictionMessage.value = '' }, 3000)
 }
 
+// Clic sur une équipe du bracket : crée le pronostic, ou le modifie s'il existe déjà.
 async function onPredict(match: TournamentMatch, entryId: number) {
   predictionError.value = ''
-  pendingMatchId.value = match.id
+  pendingMatchId.value = match.id // bloque les doubles clics pendant l'envoi
   try {
     const existing = predictions.value.get(match.id)
     const saved = existing
       ? await updatePrediction(match.id, existing.id, entryId)
       : await createPrediction(match.id, entryId)
+    // Nouvelle Map pour que Vue détecte le changement et rafraîchisse le bracket.
     predictions.value = new Map(predictions.value).set(match.id, { ...existing, ...saved })
     flash(existing ? 'Pronostic modifié.' : 'Pronostic enregistré.')
   } catch (err) {
     predictionError.value = err instanceof Error ? err.message : 'Impossible d’enregistrer le pronostic.'
+    // Resynchroniser avec le serveur (ex. match commencé entre-temps, pronostic déjà existant).
     await loadPredictions()
   } finally {
     pendingMatchId.value = null
@@ -190,6 +196,7 @@ onUnmounted(() => {
               {{ updatingBracket ? 'Actualisation…' : 'Actualiser le bracket' }}
             </button>
           </div>
+          <!-- Explication des pronostics, ou invitation à se connecter -->
           <div class="mb-4 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm text-text-secondary">
             <template v-if="auth.isAuthenticated">
               <strong class="text-text-primary">Pronostics :</strong> clique sur l’équipe que tu vois gagner.

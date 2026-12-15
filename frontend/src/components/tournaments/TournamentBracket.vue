@@ -18,25 +18,30 @@ const emit = defineEmits<{
   predict: [match: TournamentMatch, entryId: number]
 }>()
 
+// Pronostic de l'utilisateur sur ce match, s'il en a fait un.
 function predictionFor(match: TournamentMatch): Prediction | undefined {
   return props.predictions?.get(match.id)
 }
 
+// Équipes cliquables : connecté, match ouvert, et aucun envoi déjà en cours sur ce match.
 function canPick(match: TournamentMatch): boolean {
   return Boolean(props.canPredict) && props.pendingMatchId !== match.id && isPredictionOpen(match)
 }
 
+// L'équipe de ce côté est-elle celle que l'utilisateur a pronostiquée ?
 function isPicked(match: TournamentMatch, side: Side): boolean {
   const id = entryId(match, side)
   return id != null && predictionFor(match)?.predictedWinnerEntryId === id
 }
 
+// Le parent enregistre le pronostic ; recliquer sur l'équipe déjà choisie ne fait rien.
 function pick(match: TournamentMatch, side: Side) {
   const id = entryId(match, side)
   if (id == null || !canPick(match) || isPicked(match, side)) return
   emit('predict', match, id)
 }
 
+// Badge de l'en-tête : « Prono ✓ » en attente du résultat, puis les points gagnés.
 function pointsLabel(match: TournamentMatch): string | null {
   const prediction = predictionFor(match)
   if (!prediction) return null
@@ -326,6 +331,7 @@ function formatRound(number: number, index: number, total: number): string {
             <div class="flex h-7 items-center justify-between border-b border-border-custom/70 px-3 text-[10px] text-text-muted">
               <span class="flex items-center gap-2">
                 Match #{{ card.match.id }}
+                <!-- Badge du pronostic : vert si des points ont été gagnés -->
                 <span v-if="pointsLabel(card.match)" class="rounded-full px-1.5 py-px font-bold"
                   :class="predictionFor(card.match)?.pointsEarned
                     ? 'bg-success/15 text-success'
@@ -337,6 +343,8 @@ function formatRound(number: number, index: number, total: number): string {
                 {{ card.match.resultType?.startsWith('forfeit') ? 'Forfait' : card.match.status === 'completed' ? 'Terminé' : ['live', 'ongoing'].includes(card.match.status) ? 'En cours' : card.match.status === 'scheduled' && card.match.replayCount ? 'À rejouer' : 'À venir' }}
               </span>
             </div>
+            <!-- Ligne d'équipe = bouton : un clic pronostique cette équipe gagnante.
+                 Désactivé (non cliquable) quand le match n'accepte plus de pronostic. -->
             <button type="button" :disabled="!canPick(card.match)"
               :title="canPick(card.match) ? 'Pronostiquer cette équipe gagnante' : undefined"
               :aria-pressed="isPicked(card.match, 'home')"
@@ -353,6 +361,7 @@ function formatRound(number: number, index: number, total: number): string {
                 </span>
               </div>
               <span class="flex shrink-0 items-center gap-2">
+                <!-- Repère de l'équipe choisie par l'utilisateur -->
                 <span v-if="isPicked(card.match, 'home')" title="Mon pronostic"
                   class="rounded-md border border-primary/60 px-1 text-[9px] font-bold tracking-wide text-primary uppercase">Mon prono</span>
                 <span class="text-sm font-bold tabular-nums"

@@ -15,6 +15,7 @@ export default class extends BaseSeeder {
       throw new Error('Le seeder attend exactement 4 matchs')
     }
 
+    // Inscription à domicile / à l'extérieur du match n° index (vainqueur pronostiqué).
     const home = (index: number) => matches[index].homeEntryId!
     const away = (index: number) => matches[index].awayEntryId!
 

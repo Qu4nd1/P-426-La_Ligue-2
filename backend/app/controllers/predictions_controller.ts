@@ -20,10 +20,13 @@ function closedReason(match: Match): string | null {
   return null
 }
 
+// Le vainqueur pronostiqué doit être l'une des deux inscriptions du match.
 function isParticipant(match: Match, entryId: number) {
   return entryId === match.homeEntryId || entryId === match.awayEntryId
 }
 
+// Violation de la contrainte unique (user_id, match_id).
+// Codes MySQL, SQLite et PostgreSQL : le projet peut changer de base.
 function isDuplicateError(error: unknown) {
   const code = (error as { code?: string } | null)?.code
   return code === 'ER_DUP_ENTRY' || code === 'SQLITE_CONSTRAINT_UNIQUE' || code === '23505'
@@ -46,6 +49,7 @@ export default class PredictionsController {
       })
       .orderBy('created_at', 'desc')
 
+    // Les pronostics pas encore évalués (null) ne comptent pas.
     const totalPoints = predictions.reduce((sum, p) => sum + (p.pointsEarned ?? 0), 0)
 
     return { totalPoints, predictions }
@@ -90,6 +94,7 @@ export default class PredictionsController {
     const reason = closedReason(match)
     if (reason) return response.conflict({ message: reason })
 
+    // Un seul pronostic par match : pour changer d'avis, il faut passer par update.
     const existingPrediction = await Prediction.query()
       .where('match_id', match.id)
       .where('user_id', user.id)
@@ -139,6 +144,7 @@ export default class PredictionsController {
 
     const match = await Match.findOrFail(prediction.matchId)
 
+    // Mêmes règles qu'à la création : plus aucun changement une fois le match commencé.
     if (closedReason(match)) {
       return response.conflict({ message: 'Vous ne pouvez plus modifier ce pronostic' })
     }
