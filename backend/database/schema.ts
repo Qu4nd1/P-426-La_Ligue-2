@@ -85,7 +85,7 @@ export class MatchSchema extends BaseModel {
 }
 
 export class PredictionSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'matchId', 'pointsEarned', 'predictedAwayScore', 'predictedHomeScore', 'updatedAt', 'userId'] as const
+  static $columns = ['createdAt', 'id', 'matchId', 'pointsEarned', 'predictedWinnerEntryId', 'updatedAt', 'userId'] as const
   $columns = PredictionSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -96,9 +96,7 @@ export class PredictionSchema extends BaseModel {
   @column()
   declare pointsEarned: number | null
   @column()
-  declare predictedAwayScore: number
-  @column()
-  declare predictedHomeScore: number
+  declare predictedWinnerEntryId: number | null
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()

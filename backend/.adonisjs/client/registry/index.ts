@@ -26,6 +26,12 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"profile"]],
     types: placeholder as Registry['profile.profile.show']['types'],
   },
+  'profile.predictions.mine': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/account/predictions',
+    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"predictions"]],
+    types: placeholder as Registry['profile.predictions.mine']['types'],
+  },
   'profile.access_tokens.destroy': {
     methods: ["POST"],
     pattern: '/api/v1/account/logout',
