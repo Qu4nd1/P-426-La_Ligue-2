@@ -64,6 +64,13 @@ export interface ApiDefinition {
       destroy: typeof routes['matches.predictions.destroy']
     }
   }
+  rankings: {
+    index: typeof routes['rankings.index']
+  }
+  playerMatchStats: {
+    show: typeof routes['player_match_stats.show']
+    update: typeof routes['player_match_stats.update']
+  }
   teamMembers: {
     index: typeof routes['team_members.index']
     show: typeof routes['team_members.show']

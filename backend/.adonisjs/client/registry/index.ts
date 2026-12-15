@@ -170,6 +170,24 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"tournaments"],[1,"tournament_id"],[0,"bracket"],[0,"link"]],
     types: placeholder as Registry['matches.link_bracket']['types'],
   },
+  'rankings.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/rankings',
+    tokens: [[0,"api"],[0,"v1"],[0,"rankings"]],
+    types: placeholder as Registry['rankings.index']['types'],
+  },
+  'player_match_stats.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/matches/:id/statistics',
+    tokens: [[0,"api"],[0,"v1"],[0,"matches"],[1,"id"],[0,"statistics"]],
+    types: placeholder as Registry['player_match_stats.show']['types'],
+  },
+  'player_match_stats.update': {
+    methods: ["PUT"],
+    pattern: '/api/v1/matches/:id/statistics',
+    tokens: [[0,"api"],[0,"v1"],[0,"matches"],[1,"id"],[0,"statistics"]],
+    types: placeholder as Registry['player_match_stats.update']['types'],
+  },
   'matches.predictions.index': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/matches/:match_id/predictions',

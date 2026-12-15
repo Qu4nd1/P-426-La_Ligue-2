@@ -17,6 +17,7 @@ const selected = ref<number | null>(null)
 const entries = ref<Entry[]>([])
 const matches = ref<TournamentMatch[]>([])
 const scores = reactive<Record<number, { home: number; away: number; date: string }>>({})
+const editingScore = ref<number | null>(null)
 const busy = ref(false)
 const loading = ref(true)
 const error = ref('')
@@ -56,6 +57,7 @@ async function loadSelection() {
   const [e, m] = await Promise.all([getTournamentEntries(id), getTournamentMatches(id)])
   if (selected.value !== id) return
   entries.value = e; matches.value = m
+  editingScore.value = null
   for (const item of m) scores[item.id] = { home: item.homeScore ?? 0, away: item.awayScore ?? 0, date: localDate(item.scheduledAt) }
 }
 async function refresh() {
@@ -102,6 +104,29 @@ async function createTournament() {
     Object.assign(tournament, { name: '', description: '', gameId: 0, maxTeams: 8, registrationDeadline: '', startsAt: '', endsAt: '' })
   }, 'Tournoi créé. Les inscriptions sont ouvertes.')
 }
+function removeTournament(t: Tournament) {
+  if (!window.confirm(`Supprimer définitivement ${t.name} ? Ses inscriptions, matchs, pronostics et statistiques seront également supprimés. Cette action est irréversible.`)) return
+  void run(() => api(`/tournaments/${t.id}`, { authenticated: true, method: 'DELETE' }), 'Tournoi supprimé.')
+}
+function canCorrect(m: TournamentMatch) {
+  return m.status === 'completed' && (!m.resultType || m.resultType === 'played') && current.value?.status !== 'cancelled' && m.homeEntryId != null && m.awayEntryId != null
+}
+function cancelCorrection(m: TournamentMatch) {
+  const s = scores[m.id]
+  if (s) { s.home = m.homeScore ?? 0; s.away = m.awayScore ?? 0 }
+  editingScore.value = null
+}
+function correctScore(m: TournamentMatch) {
+  const s = scores[m.id]
+  if (!s || !selected.value || !canCorrect(m)) return
+  if (!Number.isInteger(s.home) || !Number.isInteger(s.away) || s.home < 0 || s.away < 0 || s.home === s.away) {
+    error.value = 'Saisis deux scores entiers positifs ou nuls, avec un vainqueur.'; return
+  }
+  const changedWinner = ((m.homeScore ?? 0) > (m.awayScore ?? 0)) !== (s.home > s.away)
+  const warning = changedWinner && m.nextMatchId ? ' Le participant du match suivant sera remplacé si ce match n’a pas commencé, et ses pronostics seront supprimés.' : ''
+  if (!window.confirm(`Corriger le score à ${s.home} – ${s.away} ? Les classements et points de pronostics seront recalculés.${warning}`)) return
+  void run(() => api(`/tournaments/${selected.value}/matches/${m.id}`, { authenticated: true, method: 'PATCH', body: { action: 'correct_score', homeScore: s.home, awayScore: s.away } }), 'Score corrigé. Classements et pronostics actualisés.')
+}
 function review(entry: Entry, status: 'accepted' | 'refused') {
   if (!selected.value || !window.confirm(`${status === 'accepted' ? 'Accepter' : 'Refuser'} ${teamName(entry)} ?`)) return
   void run(() => api(`/tournaments/${selected.value}/entries/${entry.id}`, { authenticated: true, method: 'PATCH', body: { status } }), status === 'accepted' ? 'Inscription acceptée.' : 'Inscription refusée.')
@@ -120,7 +145,7 @@ function updateMatch(m: TournamentMatch, action: 'live' | 'complete' | 'forfeit_
   } else if (action === 'live' || action === 'complete') {
     if (!Number.isInteger(s.home) || !Number.isInteger(s.away) || s.home < 0 || s.away < 0) { error.value = 'Saisis deux scores entiers positifs ou nuls.'; return }
     if (action === 'complete' && s.home === s.away) { error.value = 'Un vainqueur est obligatoire.'; return }
-    if (action === 'complete' && !window.confirm(`Confirmer la victoire de ${teamName(s.home > s.away ? m.homeEntry : m.awayEntry)} ? Le résultat sera définitif.`)) return
+    if (action === 'complete' && !window.confirm(`Confirmer la victoire de ${teamName(s.home > s.away ? m.homeEntry : m.awayEntry)} ? Le résultat sera enregistré.`)) return
     body = { homeScore: s.home, awayScore: s.away, status: action === 'complete' ? 'completed' : 'ongoing' }
   } else {
     const question = action === 'replay' ? 'Annuler le résultat provisoire et faire rejouer les deux équipes ?' : `Déclarer ${teamName(action === 'forfeit_home' ? m.homeEntry : m.awayEntry)} forfait ? Son adversaire sera qualifié.`
@@ -174,7 +199,7 @@ onMounted(initialLoad)
               <label class="block space-y-2 text-sm font-medium"><span>Fin</span><input v-model="tournament.endsAt" type="datetime-local" required :class="field" /></label>
               <button :class="primary" :disabled="busy || !tournament.gameId" type="submit">Créer et ouvrir les inscriptions</button>
             </form>
-            <div class="rounded-3xl border border-border-custom bg-surface p-6 sm:p-8"><h2 class="mb-5 text-xl font-bold">Tournois existants</h2><p v-if="!tournaments.length" class="text-text-muted">Aucun tournoi.</p><div v-for="t in tournaments" :key="t.id" class="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-custom bg-background-secondary p-4"><div><p class="font-bold">{{ t.name }}</p><p class="mt-1 text-xs text-text-secondary">{{ t.game?.name }} · {{ label(t.status) }}</p></div><button :class="secondary" @click="selected = t.id; tab = 'entries'">Gérer</button></div></div>
+            <div class="rounded-3xl border border-border-custom bg-surface p-6 sm:p-8"><h2 class="mb-5 text-xl font-bold">Tournois existants</h2><p v-if="!tournaments.length" class="text-text-muted">Aucun tournoi.</p><div v-for="t in tournaments" :key="t.id" class="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-custom bg-background-secondary p-4"><div><p class="font-bold">{{ t.name }}</p><p class="mt-1 text-xs text-text-secondary">{{ t.game?.name }} · {{ label(t.status) }}</p></div><div class="flex flex-wrap gap-2"><button :class="secondary" :disabled="busy" @click="selected = t.id; tab = 'entries'">Gérer</button><button :class="danger" :disabled="busy" @click="removeTournament(t)">Supprimer</button></div></div></div>
           </section>
           <section v-else-if="tab === 'entries'" key="entries" class="rounded-3xl border border-border-custom bg-surface p-6 sm:p-8">
             <h2 class="text-xl font-bold">Demandes d'inscription</h2><p class="mb-6 mt-2 text-sm text-text-secondary">Seules les équipes acceptées participent au bracket.</p>
@@ -188,8 +213,11 @@ onMounted(initialLoad)
             <article v-for="m in matches" :key="m.id" class="rounded-3xl border border-border-custom bg-surface p-5 sm:p-7">
               <div class="mb-5 flex flex-wrap items-center justify-between gap-3"><p class="text-xs font-bold uppercase tracking-widest text-primary">Tour {{ m.roundNumber }} · Match #{{ m.id }}</p><span class="rounded-full border border-border-custom px-3 py-1 text-xs" :class="m.status === 'completed' ? 'text-success' : 'text-text-secondary'">{{ matchLabel(m) }}</span></div>
               <div v-if="scores[m.id]" class="space-y-5">
-                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center"><label class="space-y-2"><span class="block font-semibold">{{ teamName(m.homeEntry) }}</span><input v-model.number="scores[m.id]!.home" type="number" min="0" step="1" :aria-label="`Score ${teamName(m.homeEntry)}`" :disabled="busy || !ready(m)" class="w-20 rounded-xl border border-border-custom bg-background p-3 text-center text-xl font-bold outline-none focus:border-primary" /></label><span class="text-text-muted">VS</span><label class="space-y-2"><span class="block font-semibold">{{ teamName(m.awayEntry) }}</span><input v-model.number="scores[m.id]!.away" type="number" min="0" step="1" :aria-label="`Score ${teamName(m.awayEntry)}`" :disabled="busy || !ready(m)" class="w-20 rounded-xl border border-border-custom bg-background p-3 text-center text-xl font-bold outline-none focus:border-primary" /></label></div>
-                <p v-if="m.status === 'completed'" class="text-center text-sm font-semibold text-success">Vainqueur : {{ teamName((m.homeScore ?? 0) > (m.awayScore ?? 0) ? m.homeEntry : m.awayEntry) }}</p>
+                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center"><label class="space-y-2"><span class="block font-semibold">{{ teamName(m.homeEntry) }}</span><input v-model.number="scores[m.id]!.home" type="number" min="0" step="1" :aria-label="`Score ${teamName(m.homeEntry)}`" :disabled="busy || !(ready(m) || (canCorrect(m) && editingScore === m.id))" class="w-20 rounded-xl border border-border-custom bg-background p-3 text-center text-xl font-bold outline-none focus:border-primary" /></label><span class="text-text-muted">VS</span><label class="space-y-2"><span class="block font-semibold">{{ teamName(m.awayEntry) }}</span><input v-model.number="scores[m.id]!.away" type="number" min="0" step="1" :aria-label="`Score ${teamName(m.awayEntry)}`" :disabled="busy || !(ready(m) || (canCorrect(m) && editingScore === m.id))" class="w-20 rounded-xl border border-border-custom bg-background p-3 text-center text-xl font-bold outline-none focus:border-primary" /></label></div>
+                <div v-if="m.status === 'completed'" class="space-y-3 text-center"><p class="text-sm font-semibold text-success">Vainqueur : {{ teamName((m.homeScore ?? 0) > (m.awayScore ?? 0) ? m.homeEntry : m.awayEntry) }}</p><div v-if="canCorrect(m)" class="flex flex-wrap justify-center gap-2">
+                    <template v-if="editingScore === m.id"><button :class="primary" :disabled="busy" @click="correctScore(m)">Enregistrer la correction</button><button :class="secondary" :disabled="busy" @click="cancelCorrection(m)">Annuler</button></template>
+                    <button v-else :class="secondary" :disabled="busy || editingScore !== null" @click="editingScore = m.id">Corriger le score</button>
+                  </div><p v-if="editingScore === m.id" class="text-xs text-text-secondary">Le match reste terminé. Vérifie aussi les statistiques individuelles si nécessaire.</p><RouterLink v-if="!m.resultType || m.resultType === 'played'" :to="`/admin/matches/${m.id}/statistics`" :class="secondary + ' inline-flex'">Gérer les statistiques des joueurs</RouterLink></div>
                 <template v-else><div class="flex flex-wrap justify-center gap-2"><button :class="secondary" :disabled="busy || !ready(m)" @click="updateMatch(m, 'live')">Enregistrer le score live</button><button :class="primary" :disabled="busy || !ready(m)" @click="updateMatch(m, 'complete')">Confirmer le vainqueur</button></div>
                 <div class="flex flex-wrap justify-center gap-2 border-t border-border-custom pt-4"><button :class="danger" :disabled="busy || !ready(m)" @click="updateMatch(m, 'forfeit_home')">Forfait domicile</button><button :class="danger" :disabled="busy || !ready(m)" @click="updateMatch(m, 'forfeit_away')">Forfait extérieur</button><button :class="secondary" :disabled="busy || !ready(m)" @click="updateMatch(m, 'replay')">Match à rejouer</button></div>
                 <div class="flex flex-wrap items-end gap-2"><label class="min-w-0 flex-1 text-xs text-text-secondary">Date du match<input v-model="scores[m.id]!.date" :class="field + ' mt-2'" type="datetime-local" /></label><button :class="secondary" :disabled="busy || !scores[m.id]!.date" @click="updateMatch(m, 'date')">Reprogrammer</button></div></template>

@@ -6,7 +6,7 @@ import TournamentEntry from '#models/tournament_entry'
 import Prediction from '#models/prediction'
 import db from '@adonisjs/lucid/services/db'
 import { Exception } from '@adonisjs/core/exceptions'
-import { advanceWinnerInTransaction, BracketProgressionError } from '#services/bracket_progression_service'
+import { advanceWinnerInTransaction, correctWinnerInTransaction, BracketProgressionError } from '#services/bracket_progression_service'
 import PredictionScoringService from '#services/prediction_scoring_service'
 
 import { matchValidator, updateMatchValidator } from '#validators/match'
@@ -107,6 +107,33 @@ export default class MatchesController {
         .where('id', params.tournament_id).forUpdate().firstOrFail()
       const match = await Match.query({ client: trx })
         .where('id', params.id).where('tournament_id', tournament.id).forUpdate().firstOrFail()
+      if (payload.action === 'correct_score') {
+        if (match.status !== 'completed' || tournament.status === 'cancelled') {
+          throw new Exception('Seul un match terminé d’un tournoi non annulé peut être corrigé', { status: 409 })
+        }
+        if (match.resultType && match.resultType !== 'played') {
+          throw new Exception('Un résultat par forfait ne peut pas être corrigé comme un score joué', { status: 409 })
+        }
+        const { homeScore, awayScore, status, scheduledAt } = payload
+        if (homeScore === undefined || awayScore === undefined || status || scheduledAt || homeScore === awayScore) {
+          throw new Exception('Deux scores distincts sont nécessaires, sans autre modification', { status: 422 })
+        }
+        try {
+          await correctWinnerInTransaction(trx, match, homeScore, awayScore)
+        } catch (error) {
+          if (error instanceof BracketProgressionError) throw new Exception(error.message, { status: error.status })
+          throw error
+        }
+        match.merge({ homeScore, awayScore, resultType: 'played' })
+        await match.save()
+        const predictions = await Prediction.query({ client: trx }).where('match_id', match.id)
+        for (const prediction of predictions) {
+          prediction.pointsEarned = PredictionScoringService.calculatePoints(
+            prediction.predictedHomeScore, prediction.predictedAwayScore, homeScore, awayScore)
+          await prediction.save()
+        }
+        return match
+      }
       if (match.status === 'completed') throw new Exception('Ce match est déjà terminé', { status: 409 })
       if (['cancelled', 'completed'].includes(tournament.status ?? '')) {
         throw new Exception('Ce tournoi est fermé', { status: 409 })

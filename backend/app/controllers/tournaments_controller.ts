@@ -1,4 +1,5 @@
 import Game from '#models/game'
+import db from '@adonisjs/lucid/services/db'
 import Tournament from '#models/tournament'
 import { tournamentValidator } from '#validators/tournament'
 import { updateTournamentValidator } from '#validators/update_tournament'
@@ -70,7 +71,13 @@ async update({ params, request, auth, response }: HttpContext) {
 			return response.forbidden({message: "Vous n'êtes pas autorisé a faire ceci"})
 		}
 
-		await tournament.delete()
-		return response.noContent()
-	}
+    await db.transaction(async (trx) => {
+      const locked = await Tournament.query({ client: trx }).where('id', tournament.id).forUpdate().firstOrFail()
+      await trx.from('matches').where('tournament_id', locked.id).update({ next_match_id: null, next_match_slot: null })
+      await trx.from('matches').where('tournament_id', locked.id).delete()
+      await trx.from('tournament_entries').where('tournament_id', locked.id).delete()
+      await locked.delete()
+    })
+    return response.noContent()
+  }
 }

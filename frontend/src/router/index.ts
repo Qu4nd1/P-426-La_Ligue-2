@@ -6,6 +6,8 @@ import TeamsView from '@/views/TeamsView.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    { path: '/rankings', name: 'rankings', component: () => import('@/views/RankingsView.vue') },
+    { path: '/admin/matches/:id/statistics', name: 'admin-match-statistics', component: () => import('@/views/AdminMatchStatisticsView.vue'), meta: { adminOnly: true } },
     { path: '/admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { adminOnly: true } },
     {
       path: '/',
