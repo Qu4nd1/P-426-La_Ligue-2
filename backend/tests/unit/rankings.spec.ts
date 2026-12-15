@@ -12,11 +12,13 @@ const teams = [
   { id: 3, name: 'Shadow', tag: 'SW', logoUrl: null },
   { id: 4, name: 'Titan', tag: 'TITAN', logoUrl: null },
 ]
+
 const matches: Result[] = [
   { id: 1, homeTeamId: 1, awayTeamId: 2, homeScore: 2, awayScore: 0, resultType: 'played' },
   { id: 2, homeTeamId: 2, awayTeamId: 3, homeScore: 0, awayScore: 1, resultType: 'forfeit_home' },
   { id: 3, homeTeamId: 1, awayTeamId: 3, homeScore: 1, awayScore: 1, resultType: 'played' },
 ]
+
 const stat: PlayerPerformance = {
   matchId: 1,
   userId: 10,
